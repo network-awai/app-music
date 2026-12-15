@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-music-v1",
+  "ontologyApiName": "networkAwaiAppMusic",
+  "ontologySha256": "98634f5405b15cb0a651ce1257ee9309073ba2708e19b346dfedbbcb7b1b1f44",
+  "ontologyMetadataSha256": "1e540e43ac34144467a36a30d530470c6250197dabf086f666d10b9a8d033260",
+  "sdkTreeSha256": "b5e35840a92899fbba15e95d3387cdd1ec134b7d54612249d5d35e2567551d0d",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f3acfd1b7624bbcc87b87cdb9fd6a1b17edccb141010db015e71254b26d45ab4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c071bcd0d678293403c2bfa19dd603794485ebcbcdd9ede3b626ebdde1d57187"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b54eca4bab06911d222cd56981bf9803f9121cb5861bde6195149fcbfef76387"
+    },
+    {
+      "path": "sdk/ontology/actions/catalogAlbum.ts",
+      "sha256": "f668fd270c5de6554a6171a5fff8488c45d9a71a88514ad206abd06eeae2158e"
+    },
+    {
+      "path": "sdk/ontology/actions/markPlaybackDenied.ts",
+      "sha256": "07ed24a05cc38cd1cc4a06ea471299575cec651984e99b75a99dfd058aa01576"
+    },
+    {
+      "path": "sdk/ontology/actions/registerArtist.ts",
+      "sha256": "6d9881fd7e8dd360cd5647d02b8473a186ae153d2a41aef33ee8e4cd4a5a6b12"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeLibraryGrant.ts",
+      "sha256": "626e6936d378782be62fff3b1bbda56b7a4b2cfbee8f6ce866a4bd4eaf690941"
+    },
+    {
+      "path": "sdk/ontology/actions/startPlaybackSession.ts",
+      "sha256": "cfb132d983ad342d9f7dd04df78fb1c96eaf55ce3224bacdeab9d71189c61ccc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "37616c9bc72201ce9f5737cc8a1945efe1c195e27a3ea92d608677a186148977"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "15cbd58e5acf152424b9fbfe48fba63d541178be2793125764a6b41bac1d0b30"
+    },
+    {
+      "path": "sdk/ontology/objects/Album.ts",
+      "sha256": "2711c0edddbac731779f402bd074d188295fb946f25666a84fb9e699dd71b7e3"
+    },
+    {
+      "path": "sdk/ontology/objects/Artist.ts",
+      "sha256": "6242924332fb939ac8049ba383681e96615080af595bfab766157f044753a2ef"
+    },
+    {
+      "path": "sdk/ontology/objects/LibraryGrant.ts",
+      "sha256": "b7abb7c22554a31cef42a8885469054665f956342d7e71386922ac15b9fdfa64"
+    },
+    {
+      "path": "sdk/ontology/objects/PlaybackSession.ts",
+      "sha256": "d47026f61b37f145b111b624d1188a9d3224ea641160af7374254fdfe5b992e1"
+    },
+    {
+      "path": "sdk/ontology/objects/Track.ts",
+      "sha256": "c24ea7d4daefd44881daf5886ed93cbc85987e0f42dc6a1475a20c5dbad32d07"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
