@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for network-awai/app-ongaku
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.ongakumusiclibrary.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-ongaku")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2632)
+    (:md/sha256 "0bb2184f63d8d210460864431f44330220ff7aa4bfc9e2302d4e4595ab11dba0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/music-seq-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2606)
+    (:md/sha256 "bba09ec2d31ad14f6758809d4073804410432e919f5bcad2670357f3b9f444a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "ui/README.md")
+    (:md/role :readme)
+    (:md/bytes 3065)
+    (:md/sha256 "9d2cea6b4ec5e1619d80fab604dd643b328cd441aed77315d5a107ad6af18d8f"))
+
+)

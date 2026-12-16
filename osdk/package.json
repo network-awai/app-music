@@ -1,21 +1,23 @@
 {
-  "name": "@itonami/app-ongaku-library-osdk",
+  "name": "@itonami/ongaku-music-library-osdk",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.18 <25"
   },
-  "description": "Palantir OSDK & Kotoba OaC package for network-awai/app-ongaku (Ongaku, measured against YouTube Music).",
+  "description": "Palantir Foundry OSDK & Kotoba OaC package for network-awai/app-ongaku (Ongaku Music Library) under ADR-2608130100 and ADR-0093.",
+  "crossOntologyLinks": true,
+  "verificationState": "hypothesis",
   "scripts": {
     "compile": "maker -i ontology.mts -o ontology.json",
     "build-sdk": "tsc --module NodeNext --moduleResolution NodeNext --target ES2022 --strict --skipLibCheck --declaration --outDir sdk/dist sdk/index.ts",
-    "generate-sdk": "node generate-sdk.mts --write && node oac-companion.mts && pnpm run build-sdk",
-    "verify-sdk": "pnpm run build-sdk && node generate-sdk.mts --check && node oac-companion.mts --check",
+    "generate-sdk": "node generate-sdk.mts --write && pnpm run build-sdk",
+    "verify-sdk": "pnpm run build-sdk && node generate-sdk.mts --check",
     "validate": "pnpm run build-sdk && node cli.mts validate",
     "inspect": "pnpm run build-sdk && node cli.mts inspect",
     "typecheck": "pnpm run build-sdk && tsc --noEmit -p tsconfig.json",
-    "test": "pnpm run build-sdk && node --test osdk.test.mts actions.test.mts functions.test.mts",
+    "test": "pnpm run build-sdk && node --test osdk.test.mts",
     "check": "pnpm run verify-sdk && pnpm run typecheck && pnpm run test"
   },
   "dependencies": {

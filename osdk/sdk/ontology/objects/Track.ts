@@ -1,13 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Artist } from './Artist.js';
 import type { Album } from './Album.js';
-import type { PlaylistEntry } from './PlaylistEntry.js';
-import type { QueueItem } from './QueueItem.js';
+import type { Playlist } from './Playlist.js';
 import type { PlaybackSession } from './PlaybackSession.js';
-import type { PlayHistoryEntry } from './PlayHistoryEntry.js';
-import type { Like } from './Like.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -24,25 +20,28 @@ import type {
 export namespace Track {
   export type PropertyKeys =
     | 'albumId'
-    | 'artistId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'discNumber'
-    | 'durationMs'
-    | 'playbackState'
+    | 'durationSeconds'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'playlistId'
+    | 'repositoryAnchorId'
     | 'sequenceKey'
+    | 'sessionId'
     | 'title'
     | 'trackId'
     | 'trackNumber'
-    | 'updatedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly album: $SingleLinkAccessor<Album>;
-    readonly artist: $SingleLinkAccessor<Artist>;
-    readonly likes: Like.ObjectSet;
-    readonly playlistEntries: PlaylistEntry.ObjectSet;
-    readonly plays: PlayHistoryEntry.ObjectSet;
-    readonly queueItems: QueueItem.ObjectSet;
-    readonly sessionsPlaying: PlaybackSession.ObjectSet;
+    readonly playlist: $SingleLinkAccessor<Playlist>;
+    readonly session: $SingleLinkAccessor<PlaybackSession>;
   }
 
   export interface Props {
@@ -55,9 +54,9 @@ export namespace Track {
     /**
      *   property status: active
      *
-     *   display name: 'ArtistId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artistId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +72,57 @@ export namespace Track {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMs'
+     *   display name: 'DurationSeconds'
      */
-    readonly durationMs: $PropType['integer'] | undefined;
+    readonly durationSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlaybackState'
+     *   display name: 'EgressPermitted'
      */
-    readonly playbackState: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlaylistId'
+     */
+    readonly playlistId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SequenceKey'
      */
     readonly sequenceKey: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionId'
+     */
+    readonly sessionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,6 +147,12 @@ export namespace Track {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -142,7 +183,7 @@ export interface Track extends $ObjectTypeDefinition {
     strictProps: Track.StrictProps;
     requiredProps: 'trackId';
     apiName: 'Track';
-    description: 'A track on an album, ordered by sequenceKey = 1000 * disc + track. A playback-denied track stays visible but cannot play.';
+    description: 'An individual audio track belonging to an album, ordered by disc and track number.';
     displayName: 'Track';
     icon: {
       type: 'blueprint';
@@ -150,16 +191,16 @@ export interface Track extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
       album: $ObjectMetadata.Link<Album, false>;
-      artist: $ObjectMetadata.Link<Artist, false>;
-      likes: $ObjectMetadata.Link<Like, true>;
-      playlistEntries: $ObjectMetadata.Link<PlaylistEntry, true>;
-      plays: $ObjectMetadata.Link<PlayHistoryEntry, true>;
-      queueItems: $ObjectMetadata.Link<QueueItem, true>;
-      sessionsPlaying: $ObjectMetadata.Link<PlaybackSession, true>;
+      playlist: $ObjectMetadata.Link<Playlist, false>;
+      session: $ObjectMetadata.Link<PlaybackSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'trackId';
@@ -174,9 +215,9 @@ export interface Track extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtistId'
+       *   display name: 'CanonicalTargetId'
        */
-      artistId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +233,57 @@ export interface Track extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMs'
+       *   display name: 'DurationSeconds'
        */
-      durationMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlaybackState'
+       *   display name: 'EgressPermitted'
        */
-      playbackState: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlaylistId'
+       */
+      playlistId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SequenceKey'
        */
       sequenceKey: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionId'
+       */
+      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,10 +308,16 @@ export interface Track extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Track';
     status: 'ACTIVE';
-    titleProperty: 'title';
+    titleProperty: 'trackId';
     type: 'object';
     visibility: undefined;
   };

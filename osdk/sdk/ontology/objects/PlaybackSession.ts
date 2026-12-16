@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QueueItem } from './QueueItem.js';
 import type { Track } from './Track.js';
-import type { PlayHistoryEntry } from './PlayHistoryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,23 +17,39 @@ import type {
 
 export namespace PlaybackSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'currentTrackId'
-    | 'deviceHandle'
+    | 'egressPermitted'
     | 'endedAt'
-    | 'ownerHandle'
-    | 'positionMs'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sessionId'
     | 'startedAt'
     | 'state'
-    | 'updatedAt';
+    | 'totalPlayCount'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly currentTrack: $SingleLinkAccessor<Track>;
-    readonly plays: PlayHistoryEntry.ObjectSet;
-    readonly queue: QueueItem.ObjectSet;
+    readonly playedTracks: Track.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +59,9 @@ export namespace PlaybackSession {
     /**
      *   property status: active
      *
-     *   display name: 'DeviceHandle'
+     *   display name: 'EgressPermitted'
      */
-    readonly deviceHandle: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +71,27 @@ export namespace PlaybackSession {
     /**
      *   property status: active
      *
-     *   display name: 'OwnerHandle'
+     *   display name: 'ExecutionMode'
      */
-    readonly ownerHandle: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionMs'
+     *   display name: 'GovernanceStatus'
      */
-    readonly positionMs: $PropType['integer'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +113,21 @@ export namespace PlaybackSession {
     /**
      *   property status: active
      *
+     *   display name: 'TotalPlayCount'
+     */
+    readonly totalPlayCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -120,7 +158,7 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
     strictProps: PlaybackSession.StrictProps;
     requiredProps: 'sessionId';
     apiName: 'PlaybackSession';
-    description: 'Audio output on one device: what plays now, where in the track, and whether it plays, pauses or stopped.';
+    description: 'An active or historical playback session driving the audio output device.';
     displayName: 'Playback Session';
     icon: {
       type: 'blueprint';
@@ -128,17 +166,31 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      currentTrack: $ObjectMetadata.Link<Track, false>;
-      plays: $ObjectMetadata.Link<PlayHistoryEntry, true>;
-      queue: $ObjectMetadata.Link<QueueItem, true>;
+      playedTracks: $ObjectMetadata.Link<Track, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'sessionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -148,9 +200,9 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeviceHandle'
+       *   display name: 'EgressPermitted'
        */
-      deviceHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +212,27 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OwnerHandle'
+       *   display name: 'ExecutionMode'
        */
-      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionMs'
+       *   display name: 'GovernanceStatus'
        */
-      positionMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +254,21 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'TotalPlayCount'
+       */
+      totalPlayCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PlaybackSession';
     status: 'ACTIVE';

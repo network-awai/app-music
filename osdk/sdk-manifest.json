@@ -1,154 +1,46 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-ongaku-v1",
   "ontologyApiName": "networkAwaiAppOngaku",
-  "ontologySha256": "ece84e4208a43b4d67fe2eb2c63da9c85c69fba525e04bbd26873c7de2194350",
-  "ontologyMetadataSha256": "bf1cd18d237647f5d4fba210946d6d4557d3ceee13bbd16ae3d2de2b72ca94fa",
-  "sdkTreeSha256": "e67af66bc6c142642a313c23838d972ec082b212c48df488d7e97adb38579194",
-  "fileCount": 50,
+  "ontologySha256": "b189be0ebbe3db20b8a55539c55ee8daa769c5f2faeaa8f85ed595904d9c3ec8",
+  "ontologyMetadataSha256": "7c0048cec2d3171fdc1f4add0ba49b876379815893e002b3d662b7b4a7290dc7",
+  "sdkTreeSha256": "1d03b89ce4ec547b0ed9a242a7ee74bff83bf8165f7bb60c28d363b50dbdd63a",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "f5abe032e53935d98653e5aa104261883d11b2923a379d92918fbd1de490a633"
+      "sha256": "38f5c7a0dc275d5ff02f4d8323ce91875df1e3b0d1b7b7ec309feb39b97692ef"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "366d427a718b6bbca12f9c33e121145a9508183cfdb6074d48dc25d0c01d1ca5"
+      "sha256": "7723c5d544e65d05aef8793f8b83f59572df344c5c17c97fa995c7125aefd1c9"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "1214d45f118cb71b248435975420ef9876e5c9f77ecf3919a33af80dedcc8c53"
-    },
-    {
-      "path": "sdk/ontology/actions/addToPlaylist.ts",
-      "sha256": "7be490a30c80da9606d7e3158b11f37e68f16209c6bca140ab006c129929d775"
-    },
-    {
-      "path": "sdk/ontology/actions/addTrack.ts",
-      "sha256": "5c4b23c378a8636d8a49665b289f50ef3fd1b3a290e4800ac326fc9541a2114b"
+      "sha256": "5d85bfa4e4d63e0864564f53d49d5f5034a1145e854b80c8bc4e2671d57b270d"
     },
     {
       "path": "sdk/ontology/actions/catalogAlbum.ts",
-      "sha256": "f185a12b1cb6f24072cfd44d36092eaa80357a11cacf1a95c4f88cb1c6f456f4"
-    },
-    {
-      "path": "sdk/ontology/actions/changeRating.ts",
-      "sha256": "16bd49ad271e976ed3824827e8f1641f94c71b20eb718eadbef4f73f06f22bda"
+      "sha256": "58162ead98d27c6fefef8fabbf59b81c475cd071ac76e685ab336505fea81742"
     },
     {
       "path": "sdk/ontology/actions/createPlaylist.ts",
-      "sha256": "ebd8a36b6cbeea40d7aaef55b0a72d7fd0f792aa71f6603c0b8abcf3d177d4a3"
-    },
-    {
-      "path": "sdk/ontology/actions/deleteLibraryGrant.ts",
-      "sha256": "d1aa7a8b2946b614d5594e3f2eb90dd2adf939dd504351aaa265f2fe4322778c"
-    },
-    {
-      "path": "sdk/ontology/actions/deletePlaybackSession.ts",
-      "sha256": "e6080dd7623658c4b7000cc5d8698be507b5cda785d3b9f7218ec4e6fc216f60"
-    },
-    {
-      "path": "sdk/ontology/actions/deletePlaylist.ts",
-      "sha256": "a11ff5437dbd9fa85f51bdfdfd6a843c263b5ded9d4b458f03949fe4824be7da"
-    },
-    {
-      "path": "sdk/ontology/actions/editPlaylist.ts",
-      "sha256": "c661c61dff26dddb8c78ee14b71ce3f1eb2393d9c119a9562bad8a31e91fb935"
-    },
-    {
-      "path": "sdk/ontology/actions/endPlaybackSession.ts",
-      "sha256": "d7be5e76f9550531f7d5f0b5566e00389c5cab0f9693e2f241c6f4481809dacb"
-    },
-    {
-      "path": "sdk/ontology/actions/enqueueTrack.ts",
-      "sha256": "0fd4999578b686823edc5b7f1e41d298639a9c7bcb244e743080c4a2e4e809b5"
+      "sha256": "41789751d85f77e4da0f61aa5e85601d7ab89bce3d422652339c677780a38ea8"
     },
     {
       "path": "sdk/ontology/actions/grantLibraryAccess.ts",
-      "sha256": "71caba12bd65d21e146328d89065f855634c8637bbc2e3314ea41db18e2beb28"
-    },
-    {
-      "path": "sdk/ontology/actions/markPlaybackDenied.ts",
-      "sha256": "86a428fed3530ba9787243ba466b786696cd4c63f98ff8662d0f5da82e25705c"
-    },
-    {
-      "path": "sdk/ontology/actions/movePlaylistEntry.ts",
-      "sha256": "a2a5bf588cdeb13c25dc5be7216fda5384c19a9ca8bb9923e84ced34c0df9b7b"
-    },
-    {
-      "path": "sdk/ontology/actions/moveQueueItem.ts",
-      "sha256": "014801cf4de7446d5574e40fcb8751855b333c340db198a8ed81758043aee7c3"
-    },
-    {
-      "path": "sdk/ontology/actions/rateTrack.ts",
-      "sha256": "212e667b21274a50ab1e12ca48b721a1488bb8a092c23eb2c9c64c2298f4bd26"
-    },
-    {
-      "path": "sdk/ontology/actions/recordPlay.ts",
-      "sha256": "a340c038a7b29723a0e737f95b17697933caa52d7924a20addd8c374cdb40156"
+      "sha256": "b4e7e5162f34b729c4decd877aceb90a85eb2dbe833f508bcdfdf3609a75f8c0"
     },
     {
       "path": "sdk/ontology/actions/registerArtist.ts",
-      "sha256": "bade30ae4f0e570e19e3a101860ece4abf9300c6eeae3d33151f96b063e81a2a"
-    },
-    {
-      "path": "sdk/ontology/actions/removeAlbum.ts",
-      "sha256": "cd335eb9e1c8bc4ac489c92894f964cbaa28e4260b0b7da103314ed46d1c03b5"
-    },
-    {
-      "path": "sdk/ontology/actions/removeArtist.ts",
-      "sha256": "61f370befc93fb8723e615c8b5f40dfb5f4d4cf9a32eae10816604130ca9f0bc"
-    },
-    {
-      "path": "sdk/ontology/actions/removeFromHistory.ts",
-      "sha256": "44085f99c2199ab6be116e68eb85e6d3dc474481aaf3344b0e9845c189271107"
-    },
-    {
-      "path": "sdk/ontology/actions/removeFromPlaylist.ts",
-      "sha256": "f19ea059dfeedf94c2ffb2c6082a2eea2518d287a50e478df87eea5316615b99"
-    },
-    {
-      "path": "sdk/ontology/actions/removeFromQueue.ts",
-      "sha256": "62df67bbe23287ba376da6e799f1374e36bc8b7d9391f2fabe16f049c03fcb57"
-    },
-    {
-      "path": "sdk/ontology/actions/removeRating.ts",
-      "sha256": "1435cc16e5d66914a500e02c77add284e45592a30f5ad6e8fba568aca512c83f"
-    },
-    {
-      "path": "sdk/ontology/actions/removeTrack.ts",
-      "sha256": "1c04e943531cabcdf0955da8c8c596aed80f64f3d8bf6ce96f874836ae3e41f0"
-    },
-    {
-      "path": "sdk/ontology/actions/restorePlayback.ts",
-      "sha256": "07386c0cba37fcd55aa319b7a2bf12bb65832744d5e076828f9a5c4690c7a9b9"
+      "sha256": "c2aaf4c676ce79f3b385865a42b9ce796ff368aa17df799c3356ce42ce61d14d"
     },
     {
       "path": "sdk/ontology/actions/revokeLibraryGrant.ts",
-      "sha256": "71b4fa18db270b7e698ba1672a1845a9640a081aecae7bcf581bd0587c78f6bf"
-    },
-    {
-      "path": "sdk/ontology/actions/setPlaylistVisibility.ts",
-      "sha256": "f8496dbeaab198dfa473d60dcadd786a45a9c8e57b63504bff6d768714e89b3a"
+      "sha256": "24b89f9b66b56e25e0c3955f01a776cb355d6b048c94d8fe8a011eff6e73ca59"
     },
     {
       "path": "sdk/ontology/actions/startPlaybackSession.ts",
-      "sha256": "58ba0fc65120e704b88acc638ec4662b961f8e4ee86cb265bf2317b15e5d74ae"
-    },
-    {
-      "path": "sdk/ontology/actions/updateAlbum.ts",
-      "sha256": "091834939b8be23ddcaa047204b21d8d7663b9251bc13e0012b463129b6839a6"
-    },
-    {
-      "path": "sdk/ontology/actions/updateArtist.ts",
-      "sha256": "f0187ccdadd869e49ba8ee0d8feb9be83f3d98649e0bc6bfe5b03e774697b1ed"
-    },
-    {
-      "path": "sdk/ontology/actions/updatePlayback.ts",
-      "sha256": "e5b8aad9fd3babcc96ad41beaccbe93d633dcde6322f486f991eff1a3b04a154"
-    },
-    {
-      "path": "sdk/ontology/actions/updateTrack.ts",
-      "sha256": "a0b0e23e510c2f38664171cd5f86ad6ae3c97b58a194b714ed3a178a184bae55"
+      "sha256": "0d186caa5ef8c5805643ca8c1833c7f10d2a26402ffe539d9f05471fd42cbe91"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -156,51 +48,47 @@
     },
     {
       "path": "sdk/ontology/interfaces.ts",
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "5f9c504e4bd1d994a445942351c4a915d87d88b571f95db5dbabfe29189d3aa6"
+      "sha256": "f54e30cf26795a8e35499fad656ae4039c101a7727843e1e65b86280ee0b172a"
     },
     {
       "path": "sdk/ontology/objects/Album.ts",
-      "sha256": "5becd586788afb63de02597fd39eece15c48cdc8472745e05daaee9666241082"
+      "sha256": "f65fdf86451cb43f3566c8e800c16bbbe776b186219f460b4eaa7f51fec2c7f6"
     },
     {
       "path": "sdk/ontology/objects/Artist.ts",
-      "sha256": "1c9396ca6f3dcf59ccf41907509cfd1dc99190986e901252b2cd289f89253165"
+      "sha256": "39910f9dad4dfcf2a4295596cdb1748c0c8413c29140b757fc31a0ba83448c9d"
     },
     {
       "path": "sdk/ontology/objects/LibraryGrant.ts",
-      "sha256": "1844f1f4b58d404d68bcf2447f5d553ae6a8c9b38c2f396241b981bf23ee725a"
-    },
-    {
-      "path": "sdk/ontology/objects/Like.ts",
-      "sha256": "156536ac5ab0453f41dff82aa391d539df0c920446f51e210809d034d8c04b64"
-    },
-    {
-      "path": "sdk/ontology/objects/PlayHistoryEntry.ts",
-      "sha256": "606a5041b8dd0a7f3205b2ef6456e8d6d6e4b5bbabee3bf2a39da270a91da68c"
+      "sha256": "b0f37325479085e147a6cbbecdb7a64362882c77d17a1037294c5f247117aa8a"
     },
     {
       "path": "sdk/ontology/objects/PlaybackSession.ts",
-      "sha256": "f6f444aba2396886def9e5b914696b6eae79030adf12b9ca975b81e2131fb449"
+      "sha256": "1118ca8d99bc9ef9b85c4e754db9f2348e96682ded9425e0a66bc236fabc7616"
     },
     {
       "path": "sdk/ontology/objects/Playlist.ts",
-      "sha256": "a80cfea07d79f88c7ee3727f5303bb25f6e687f5e7f44b2106c2a069800ceae3"
+      "sha256": "96bd05ca58bbe8135411a28796abdd1ece4633bebb0368fc2da4997f0cd2fba0"
     },
     {
-      "path": "sdk/ontology/objects/PlaylistEntry.ts",
-      "sha256": "f503fb3c5a9bdefc00032baafdd878e5d334c5bf42387f98bd1f641005b148f9"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "3d6790fd55e7a9f45f070f1a636398c3d56dd54e0a3801f35fa31560a1aa6722"
     },
     {
-      "path": "sdk/ontology/objects/QueueItem.ts",
-      "sha256": "d31e736ad832b77dd36777ca2f24e2acbb6d86990f085322d756caf9d2d8b7d3"
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "e6e619317255b29074921a86194096abbfa2a97a0948df1cadf63399845ab002"
     },
     {
       "path": "sdk/ontology/objects/Track.ts",
-      "sha256": "586b86808f41e2baf2df193543d281dc75d6c0f00b357676e78bccf26da94fa1"
+      "sha256": "0e370369947799a75a2333663e34e6dfee741907636008eb092e8034ce019052"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlaylistEntry } from './PlaylistEntry.js';
+import type { Track } from './Track.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,48 +17,31 @@ import type {
 
 export namespace Playlist {
   export type PropertyKeys =
-    | 'actorKind'
-    | 'consentExpiresAt'
-    | 'consentRecordDigest'
-    | 'consentScope'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'description'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
     | 'name'
-    | 'ownerConfirmed'
-    | 'ownerHandle'
+    | 'ontologyVerificationState'
     | 'playlistId'
+    | 'repositoryAnchorId'
+    | 'trackCount'
     | 'updatedAt'
+    | 'validationDigest'
     | 'visibility';
 
   export interface Links {
-    readonly entries: PlaylistEntry.ObjectSet;
+    readonly entries: Track.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorKind'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorKind: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentExpiresAt'
-     */
-    readonly consentExpiresAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentRecordDigest'
-     */
-    readonly consentRecordDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentScope'
-     */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +51,21 @@ export namespace Playlist {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
+     *   display name: 'EgressPermitted'
      */
-    readonly description: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +75,9 @@ export namespace Playlist {
     /**
      *   property status: active
      *
-     *   display name: 'OwnerConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ownerConfirmed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OwnerHandle'
-     */
-    readonly ownerHandle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +87,27 @@ export namespace Playlist {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrackCount'
+     */
+    readonly trackCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface Playlist extends $ObjectTypeDefinition {
     strictProps: Playlist.StrictProps;
     requiredProps: 'playlistId';
     apiName: 'Playlist';
-    description: "A user's playlist. Making it unlisted or public is external transmission (KOTOBA-164).";
+    description: 'A user-curated collection of tracks with configurable visibility.';
     displayName: 'Playlist';
     icon: {
       type: 'blueprint';
@@ -145,10 +152,14 @@ export interface Playlist extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      entries: $ObjectMetadata.Link<PlaylistEntry, true>;
+      entries: $ObjectMetadata.Link<Track, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'playlistId';
@@ -157,27 +168,9 @@ export interface Playlist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorKind'
+       *   display name: 'CanonicalTargetId'
        */
-      actorKind: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentExpiresAt'
-       */
-      consentExpiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentRecordDigest'
-       */
-      consentRecordDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentScope'
-       */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +180,21 @@ export interface Playlist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
+       *   display name: 'EgressPermitted'
        */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +204,9 @@ export interface Playlist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OwnerConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      ownerConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OwnerHandle'
-       */
-      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,9 +216,27 @@ export interface Playlist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrackCount'
+       */
+      trackCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,7 +246,7 @@ export interface Playlist extends $ObjectTypeDefinition {
     };
     rid: 'ri.Playlist';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'playlistId';
     type: 'object';
     visibility: undefined;
   };
