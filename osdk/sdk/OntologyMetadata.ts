@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/app-ongaku-library-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/ongaku-music-library-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.network-awai-app-ongaku-v1';
 /**
