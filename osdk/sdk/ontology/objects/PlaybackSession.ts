@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { QueueItem } from './QueueItem.js';
 import type { Track } from './Track.js';
-import type { LibraryGrant } from './LibraryGrant.js';
+import type { PlayHistoryEntry } from './PlayHistoryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +19,35 @@ import type {
 
 export namespace PlaybackSession {
   export type PropertyKeys =
-    | 'createdAt'
-    | 'egressPermitted'
+    | 'currentTrackId'
+    | 'deviceHandle'
     | 'endedAt'
-    | 'entityId'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'isActive'
-    | 'outputDevice'
+    | 'ownerHandle'
+    | 'positionMs'
+    | 'sessionId'
     | 'startedAt'
-    | 'updatedAt'
-    | 'validationDigest';
+    | 'state'
+    | 'updatedAt';
 
   export interface Links {
-    readonly grants: LibraryGrant.ObjectSet;
-    readonly track: $SingleLinkAccessor<Track>;
+    readonly currentTrack: $SingleLinkAccessor<Track>;
+    readonly plays: PlayHistoryEntry.ObjectSet;
+    readonly queue: QueueItem.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CurrentTrackId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly currentTrackId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'DeviceHandle'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly deviceHandle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,33 +57,21 @@ export namespace PlaybackSession {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'OwnerHandle'
      */
-    readonly entityId: $PropType['string'];
+    readonly ownerHandle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'PositionMs'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly positionMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'SessionId'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OutputDevice'
-     */
-    readonly outputDevice: $PropType['string'] | undefined;
+    readonly sessionId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -93,15 +81,15 @@ export namespace PlaybackSession {
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'State'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
+    readonly state: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ValidationDigest'
+     *   display name: 'UpdatedAt'
      */
-    readonly validationDigest: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -123,16 +111,16 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PlaybackSession';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'sessionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PlaybackSession.ObjectSet;
     props: PlaybackSession.Props;
     linksType: PlaybackSession.Links;
     strictProps: PlaybackSession.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'sessionId';
     apiName: 'PlaybackSession';
-    description: 'An active or historical audio output session driving the device.';
+    description: 'Audio output on one device: what plays now, where in the track, and whether it plays, pauses or stopped.';
     displayName: 'Playback Session';
     icon: {
       type: 'blueprint';
@@ -140,32 +128,29 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {
-      DomainGovernedArtifact: {};
-    };
-    inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
     links: {
-      grants: $ObjectMetadata.Link<LibraryGrant, true>;
-      track: $ObjectMetadata.Link<Track, false>;
+      currentTrack: $ObjectMetadata.Link<Track, false>;
+      plays: $ObjectMetadata.Link<PlayHistoryEntry, true>;
+      queue: $ObjectMetadata.Link<QueueItem, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'sessionId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CurrentTrackId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      currentTrackId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'DeviceHandle'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      deviceHandle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,33 +160,21 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'OwnerHandle'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'PositionMs'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      positionMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'SessionId'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OutputDevice'
-       */
-      outputDevice: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,19 +184,19 @@ export interface PlaybackSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UpdatedAt'
+       *   display name: 'State'
        */
-      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      state: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ValidationDigest'
+       *   display name: 'UpdatedAt'
        */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.PlaybackSession';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'sessionId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +206,7 @@ export const PlaybackSession = {
   type: 'object',
   apiName: 'PlaybackSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'sessionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PlaybackSession',

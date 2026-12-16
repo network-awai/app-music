@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlaybackSession } from './PlaybackSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,53 +16,23 @@ import type {
 
 export namespace LibraryGrant {
   export type PropertyKeys =
-    | 'createdAt'
-    | 'egressPermitted'
-    | 'entityId'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'grantedAt'
-    | 'grantsLibraryRead'
-    | 'grantsPlayback'
-    | 'revokedAt'
-    | 'updatedAt'
-    | 'validationDigest';
+    'actorKind' | 'capability' | 'grantedAt' | 'grantId' | 'ownerHandle' | 'revokedAt' | 'state';
 
-  export interface Links {
-    readonly session: $SingleLinkAccessor<PlaybackSession>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'ActorKind'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly actorKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'Capability'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionMode'
-     */
-    readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceStatus'
-     */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly capability: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +42,15 @@ export namespace LibraryGrant {
     /**
      *   property status: active
      *
-     *   display name: 'GrantsLibraryRead'
+     *   display name: 'GrantId'
      */
-    readonly grantsLibraryRead: $PropType['boolean'] | undefined;
+    readonly grantId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GrantsPlayback'
+     *   display name: 'OwnerHandle'
      */
-    readonly grantsPlayback: $PropType['boolean'] | undefined;
+    readonly ownerHandle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,15 +60,9 @@ export namespace LibraryGrant {
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'State'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationDigest'
-     */
-    readonly validationDigest: $PropType['string'] | undefined;
+    readonly state: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -121,16 +84,16 @@ export interface LibraryGrant extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LibraryGrant';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'grantId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LibraryGrant.ObjectSet;
     props: LibraryGrant.Props;
     linksType: LibraryGrant.Links;
     strictProps: LibraryGrant.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'grantId';
     apiName: 'LibraryGrant';
-    description: 'A permission grant governing whether library enumeration or audio playback is allowed.';
+    description: 'Grants one capability: `library-read` (list the library) or `audio-output` (play). Revoked grants stop the capability at once.';
     displayName: 'Library Grant';
     icon: {
       type: 'blueprint';
@@ -138,49 +101,25 @@ export interface LibraryGrant extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {
-      DomainGovernedArtifact: {};
-    };
-    inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
-    };
-    links: {
-      session: $ObjectMetadata.Link<PlaybackSession, false>;
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'grantId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'ActorKind'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      actorKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'Capability'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionMode'
-       */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceStatus'
-       */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      capability: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +129,15 @@ export interface LibraryGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantsLibraryRead'
+       *   display name: 'GrantId'
        */
-      grantsLibraryRead: $PropertyDef<'boolean', 'nullable', 'single'>;
+      grantId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GrantsPlayback'
+       *   display name: 'OwnerHandle'
        */
-      grantsPlayback: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,19 +147,13 @@ export interface LibraryGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UpdatedAt'
+       *   display name: 'State'
        */
-      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationDigest'
-       */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      state: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.LibraryGrant';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'grantId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +163,7 @@ export const LibraryGrant = {
   type: 'object',
   apiName: 'LibraryGrant',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'grantId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LibraryGrant',

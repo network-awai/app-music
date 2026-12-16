@@ -11,52 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startPlaybackSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    createdAt: {
-      displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    endedAt: {
-      displayName: 'EndedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    entityId: {
-      displayName: 'EntityId';
+    currentTrackId: {
+      displayName: 'CurrentTrackId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    deviceHandle: {
+      displayName: 'DeviceHandle';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
+    ownerHandle: {
+      displayName: 'OwnerHandle';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    sessionId: {
+      displayName: 'SessionId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    outputDevice: {
-      displayName: 'OutputDevice';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     startedAt: {
@@ -65,14 +41,8 @@ export namespace startPlaybackSession {
       nullable: false;
       type: 'timestamp';
     };
-    updatedAt: {
-      displayName: 'UpdatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    validationDigest: {
-      displayName: 'ValidationDigest';
+    state: {
+      displayName: 'State';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,36 +50,26 @@ export namespace startPlaybackSession {
   };
 
   /**
-   * Open a new audio output session on the specified device.
+   * ongaku.session.start: start audio output on a device (needs an active audio-output grant and a playable track).
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly currentTrackId: ActionParam.PrimitiveType<'string'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly deviceHandle: ActionParam.PrimitiveType<'string'>;
 
-    readonly endedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ownerHandle: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly outputDevice?: ActionParam.PrimitiveType<'string'> | null;
+    readonly sessionId: ActionParam.PrimitiveType<'string'>;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly state: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Open a new audio output session on the specified device.
+     * ongaku.session.start: start audio output on a device (needs an active audio-output grant and a playable track).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startPlaybackSession.Params,
@@ -124,29 +84,19 @@ export namespace startPlaybackSession {
 }
 
 /**
- * Open a new audio output session on the specified device.
- *
- * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
- * can change the behavior of the applied action. If prefills are configured, null prevents them
- * from being applied. If a parameter modifies an object's property, null will clear the data from
- * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} endedAt
- * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"string">} [outputDevice]
+ * ongaku.session.start: start audio output on a device (needs an active audio-output grant and a playable track).
+ * @param {ActionParam.PrimitiveType<"string">} currentTrackId
+ * @param {ActionParam.PrimitiveType<"string">} deviceHandle
+ * @param {ActionParam.PrimitiveType<"string">} ownerHandle
+ * @param {ActionParam.PrimitiveType<"string">} sessionId
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} state
  */
 export interface startPlaybackSession extends ActionDefinition<startPlaybackSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startPlaybackSession';
-    description: 'Open a new audio output session on the specified device.';
-    displayName: 'Start Playback Session';
+    description: 'ongaku.session.start: start audio output on a device (needs an active audio-output grant and a playable track).';
+    displayName: 'Play';
     modifiedEntities: {
       PlaybackSession: {
         created: true;

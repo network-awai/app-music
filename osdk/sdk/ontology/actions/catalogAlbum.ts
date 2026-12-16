@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace catalogAlbum {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalogedAt: {
-      displayName: 'CatalogedAt';
+    albumId: {
+      displayName: 'AlbumId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
+    };
+    artistId: {
+      displayName: 'ArtistId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,35 +29,11 @@ export namespace catalogAlbum {
       nullable: false;
       type: 'timestamp';
     };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
+    kind: {
+      displayName: 'Kind';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    executionMode: {
-      displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isCompilation: {
-      displayName: 'IsCompilation';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     releaseYear: {
       displayName: 'ReleaseYear';
@@ -68,56 +50,34 @@ export namespace catalogAlbum {
     totalDiscs: {
       displayName: 'TotalDiscs';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    updatedAt: {
-      displayName: 'UpdatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    validationDigest: {
-      displayName: 'ValidationDigest';
-      multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
   };
 
   /**
-   * Add a new album to the library with its metadata and disc count.
+   * ongaku.album.add: add a release by a known artist.
    */
   export interface Params {
-    readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly albumId: ActionParam.PrimitiveType<'string'>;
+
+    readonly artistId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly isCompilation: ActionParam.PrimitiveType<'boolean'>;
+    readonly kind: ActionParam.PrimitiveType<'string'>;
 
     readonly releaseYear: ActionParam.PrimitiveType<'integer'>;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalDiscs?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly totalDiscs: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add a new album to the library with its metadata and disc count.
+     * ongaku.album.add: add a release by a known artist.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: catalogAlbum.Params,
@@ -132,30 +92,20 @@ export namespace catalogAlbum {
 }
 
 /**
- * Add a new album to the library with its metadata and disc count.
- *
- * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
- * can change the behavior of the applied action. If prefills are configured, null prevents them
- * from being applied. If a parameter modifies an object's property, null will clear the data from
- * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
+ * ongaku.album.add: add a release by a known artist.
+ * @param {ActionParam.PrimitiveType<"string">} albumId
+ * @param {ActionParam.PrimitiveType<"string">} artistId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCompilation
+ * @param {ActionParam.PrimitiveType<"string">} kind
  * @param {ActionParam.PrimitiveType<"integer">} releaseYear
  * @param {ActionParam.PrimitiveType<"string">} title
- * @param {ActionParam.PrimitiveType<"integer">} [totalDiscs]
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} totalDiscs
  */
 export interface catalogAlbum extends ActionDefinition<catalogAlbum.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'catalogAlbum';
-    description: 'Add a new album to the library with its metadata and disc count.';
-    displayName: 'Catalog Album';
+    description: 'ongaku.album.add: add a release by a known artist.';
+    displayName: 'Add album';
     modifiedEntities: {
       Album: {
         created: true;

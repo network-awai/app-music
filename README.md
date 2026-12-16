@@ -42,4 +42,21 @@ kbb -M:local:test
 kbb -M:lint
 ```
 
+## Ontology (OSDK)
+
+`osdk/ontology.mts` is the user ontology, measured against YouTube Music: `Track`, `Album`,
+`Artist`, `Playlist` + `PlaylistEntry`, `PlaybackSession`, `QueueItem` (Up next),
+`PlayHistoryEntry` (history), `Like` (thumbs up / down) and `LibraryGrant`, which keeps the
+two-capability split (`library-read` lists the library, `audio-output` plays it). Every type
+has create / change / delete actions with validation rules in `osdk/domain-rules.mts`; making a
+playlist unlisted or public is gated by the KOTOBA-164 consent rule. Functions
+(`playlistTracks`, `recentlyPlayed`, `likedTracks`, `upNext`, `albumTracks`) are in
+`osdk/functions.mts`. Fixtures are synthetic and PII-free.
+
+```sh
+pnpm --dir osdk install
+pnpm --dir osdk run generate-sdk   # after editing ontology.mts
+pnpm --dir osdk run check          # drift checks, typecheck, action and Function tests
+```
+
 design-quality: 100.00 on library / compilation / awaiting-grant (2026-08-03).
