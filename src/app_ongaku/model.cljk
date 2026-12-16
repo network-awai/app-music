@@ -1,4 +1,4 @@
-(ns app-music.model
+(ns app-ongaku.model
   "Music's domain: a track library.
 
   Two capabilities. `media/library` reads what is in the library — titles,
@@ -30,7 +30,7 @@
   ([] (descriptor "Library"))
   ([scope]
    (source/descriptor
-    {:id :app-music/library
+    {:id :app-ongaku/library
      :item-kind :track
      :label scope
      :capability library-capability

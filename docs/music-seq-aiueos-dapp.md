@@ -1,11 +1,11 @@
-# app-music（曲順・capability）— itonami（dapp）上の分散型設計
+# app-ongaku（曲順・capability）— itonami（dapp）上の分散型設計
 
 状態: 第 1 スライス実装（2026-10-20）。正本はこの文書。
 追跡: Linear JUN-128（親 JUN-116）。
 
 ## 位置づけ
 
-app-music はトラックライブラリ。**2 つの capability を双方向に分ける**:
+app-ongaku はトラックライブラリ。**2 つの capability を双方向に分ける**:
 `media/library`（列挙）と `audio/playback`（出力装置）。「再生だけの
 プレイヤーにライブラリの列挙をさせず、再生しないライブラリブラウザに
 オーディオ装置を握らせない」。
@@ -16,7 +16,7 @@ app-music はトラックライブラリ。**2 つの capability を双方向に
 |---|---|---|
 | 判定コア guest | `aiueos/music_seq.cljk` — sequence-key（**1000 x disc + track**、disc 既定 1、track 無しは不明）/ artist-code（**album-artist > Various Artists（コンピ）> artist**）/ grant-judgment（**双方向の over/under 付与拒否**）/ id-is-path（**id は path**） | **実装済み・実測** |
 | 記述子 | `aiueos/music-seq.edn` | **実装済み** |
-| parity | `test/app_music/seq_parity_test.cljk` — **実物の model.cljk**（mokuroku+amu+kotoba-sema クラスパス）と一致（sortable-artist / sequence-key / capability 分割 / commands） | **実装済み・実測** |
+| parity | `test/app_ongaku/seq_parity_test.cljk` — **実物の model.cljk**（mokuroku+amu+kotoba-sema クラスパス）と一致（sortable-artist / sequence-key / capability 分割 / commands） | **実装済み・実測** |
 
 実測: `amu test aiueos/music_seq.cljk` → **18/18**（jvm-kir / js / wasm）。
 parity → 3 tests / 12 assertions / 0 failures。

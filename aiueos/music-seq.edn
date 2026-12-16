@@ -1,6 +1,6 @@
-;; app-music — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-ongaku — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/music_seq.cljk（sortable-artist / sequence-key / capability 分割）。
-;; 正本は src/app_music/model.cljk。pure（:effects #{}）。
+;; 正本は src/app_ongaku/model.cljk。pure（:effects #{}）。
 {:aiueos/component :app/music-seq
  :aiueos/kind :app
  :aiueos/trust :untrusted

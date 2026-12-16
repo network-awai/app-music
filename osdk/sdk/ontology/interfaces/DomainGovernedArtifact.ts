@@ -67,7 +67,7 @@ export interface DomainGovernedArtifact extends $InterfaceDefinition {
     linksType: OsdkObjectLinks$DomainGovernedArtifact;
     strictProps: DomainGovernedArtifact.StrictProps;
     apiName: 'DomainGovernedArtifact';
-    description: 'Common governed interface for network-awai/app-music under ADR-2608130100 and ADR-0093.';
+    description: 'Common governed interface for network-awai/app-ongaku under ADR-2608130100 and ADR-0093.';
     displayName: 'DomainGovernedArtifact';
     implementedBy: [];
     implements: [];

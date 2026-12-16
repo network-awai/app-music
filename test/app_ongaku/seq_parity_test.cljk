@@ -1,8 +1,8 @@
-(ns app-music.seq-parity-test
+(ns app-ongaku.seq-parity-test
   "aiueos/music_seq.cljk（判定コア）と実物の model.cljk の parity。
   sortable-artist / sequence-key / capability 分割 / commands が一致する。"
   (:require [clojure.test :refer [deftest is testing]]
-            [app-music.model :as model]))
+            [app-ongaku.model :as model]))
 
 (deftest artist-matches-guest
   (testing "guest test-artist: album-artist > Various Artists（コンピ）> artist"

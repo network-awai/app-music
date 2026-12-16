@@ -1,7 +1,7 @@
-(ns app-music.model-test
-  (:require [app-music.model :as model]
-            [app-music.page :as page]
-            [app-music.source :as source]
+(ns app-ongaku.model-test
+  (:require [app-ongaku.model :as model]
+            [app-ongaku.page :as page]
+            [app-ongaku.source :as source]
             [kotoba.test :refer [deftest is testing]]
             [design-quality.audit :as dq]
             [mokuroku.catalog :as catalog]
