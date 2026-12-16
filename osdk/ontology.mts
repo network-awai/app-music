@@ -59,7 +59,7 @@ export const sptGovernanceStatus = defineSharedPropertyType({
 export const domainGovernedArtifact = defineInterface({
   apiName: "DomainGovernedArtifact",
   displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-music under ADR-2608130100 and ADR-0093.",
+  description: "Common governed interface for network-awai/app-ongaku under ADR-2608130100 and ADR-0093.",
   properties: {
     validationDigest: sptValidationDigest,
     executionMode: sptExecutionMode,

@@ -1,4 +1,4 @@
-; Pure Kotoba S-form Companion Ontology for network-awai/app-music
+; Pure Kotoba S-form Companion Ontology for network-awai/app-ongaku
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
@@ -7,95 +7,95 @@
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
   (:as-of "2026-12-15")
-  (:authority "network-awai/app-music")
-  (:iri-base "https://itonami.cloud/ns/app-music-library#")
+  (:authority "network-awai/app-ongaku")
+  (:iri-base "https://itonami.cloud/ns/app-ongaku-library#")
 
-  (class :app-music-library/Album
+  (class :app-ongaku-library/Album
     (:extends [:kotoba/Resource])
-    (:implements [:app-music-library/DomainGovernedArtifact])
-    (:primary-key :app-music-library/entityId)
-    (:required [:app-music-library/entityId :app-music-library/title :app-music-library/releaseYear :app-music-library/isCompilation :app-music-library/totalDiscs :app-music-library/catalogedAt])
+    (:implements [:app-ongaku-library/DomainGovernedArtifact])
+    (:primary-key :app-ongaku-library/entityId)
+    (:required [:app-ongaku-library/entityId :app-ongaku-library/title :app-ongaku-library/releaseYear :app-ongaku-library/isCompilation :app-ongaku-library/totalDiscs :app-ongaku-library/catalogedAt])
     (:invariant "Album order is [artist asc, album asc, sequence asc] — never alphabetical by title alone.")
     (:meaning "governs the sort order of albums within the library"))
 
-  (class :app-music-library/Artist
+  (class :app-ongaku-library/Artist
     (:extends [:kotoba/Resource])
-    (:implements [:app-music-library/DomainGovernedArtifact])
-    (:primary-key :app-music-library/entityId)
-    (:required [:app-music-library/entityId :app-music-library/name :app-music-library/sortName :app-music-library/isAlbumArtist])
+    (:implements [:app-ongaku-library/DomainGovernedArtifact])
+    (:primary-key :app-ongaku-library/entityId)
+    (:required [:app-ongaku-library/entityId :app-ongaku-library/name :app-ongaku-library/sortName :app-ongaku-library/isAlbumArtist])
     (:invariant "sequenceKey = (* 1000 discNumber) + trackNumber; disc number multiplies through track number.")
     (:meaning "computes the composite sort key for tracks within an album"))
 
-  (class :app-music-library/Track
+  (class :app-ongaku-library/Track
     (:extends [:kotoba/Resource])
-    (:implements [:app-music-library/DomainGovernedArtifact])
-    (:primary-key :app-music-library/entityId)
-    (:required [:app-music-library/entityId :app-music-library/title :app-music-library/discNumber :app-music-library/trackNumber :app-music-library/sequenceKey :app-music-library/durationSeconds :app-music-library/playbackDenied])
+    (:implements [:app-ongaku-library/DomainGovernedArtifact])
+    (:primary-key :app-ongaku-library/entityId)
+    (:required [:app-ongaku-library/entityId :app-ongaku-library/title :app-ongaku-library/discNumber :app-ongaku-library/trackNumber :app-ongaku-library/sequenceKey :app-ongaku-library/durationSeconds :app-ongaku-library/playbackDenied])
     (:invariant "A track with playbackDenied=true must not be reachable by any active PlaybackSession.")
     (:meaning "models the state where every track is visible but none can be played"))
 
-  (class :app-music-library/PlaybackSession
+  (class :app-ongaku-library/PlaybackSession
     (:extends [:kotoba/Resource])
-    (:implements [:app-music-library/DomainGovernedArtifact])
-    (:primary-key :app-music-library/entityId)
-    (:required [:app-music-library/entityId :app-music-library/startedAt :app-music-library/endedAt :app-music-library/isActive :app-music-library/outputDevice])
+    (:implements [:app-ongaku-library/DomainGovernedArtifact])
+    (:primary-key :app-ongaku-library/entityId)
+    (:required [:app-ongaku-library/entityId :app-ongaku-library/startedAt :app-ongaku-library/endedAt :app-ongaku-library/isActive :app-ongaku-library/outputDevice])
     (:invariant "A LibraryGrant with grantsPlayback=true but grantsLibraryRead=false must not expose any Track objects.")
     (:meaning "enforces the two-capability split between library reading and audio output"))
 
-  (class :app-music-library/LibraryGrant
+  (class :app-ongaku-library/LibraryGrant
     (:extends [:kotoba/Resource])
-    (:implements [:app-music-library/DomainGovernedArtifact])
-    (:primary-key :app-music-library/entityId)
-    (:required [:app-music-library/entityId :app-music-library/grantsLibraryRead :app-music-library/grantsPlayback :app-music-library/grantedAt :app-music-library/revokedAt])
+    (:implements [:app-ongaku-library/DomainGovernedArtifact])
+    (:primary-key :app-ongaku-library/entityId)
+    (:required [:app-ongaku-library/entityId :app-ongaku-library/grantsLibraryRead :app-ongaku-library/grantsPlayback :app-ongaku-library/grantedAt :app-ongaku-library/revokedAt])
     (:invariant "If Album.isCompilation=true, the linked Artist must have isAlbumArtist=true.")
     (:meaning "ensures compilations are filed under their album-artist"))
 
-  (relation :app-music-library/albumContainsTracks
-    (:from :app-music-library/Album)
-    (:to :app-music-library/Track)
-    (:foreign-key :app-music-library/entityId))
+  (relation :app-ongaku-library/albumContainsTracks
+    (:from :app-ongaku-library/Album)
+    (:to :app-ongaku-library/Track)
+    (:foreign-key :app-ongaku-library/entityId))
 
-  (relation :app-music-library/albumFiledUnderArtist
-    (:from :app-music-library/Album)
-    (:to :app-music-library/Artist)
-    (:foreign-key :app-music-library/entityId))
+  (relation :app-ongaku-library/albumFiledUnderArtist
+    (:from :app-ongaku-library/Album)
+    (:to :app-ongaku-library/Artist)
+    (:foreign-key :app-ongaku-library/entityId))
 
-  (relation :app-music-library/trackPlayedInSession
-    (:from :app-music-library/Track)
-    (:to :app-music-library/PlaybackSession)
-    (:foreign-key :app-music-library/entityId))
+  (relation :app-ongaku-library/trackPlayedInSession
+    (:from :app-ongaku-library/Track)
+    (:to :app-ongaku-library/PlaybackSession)
+    (:foreign-key :app-ongaku-library/entityId))
 
-  (relation :app-music-library/sessionCoveredByGrant
-    (:from :app-music-library/PlaybackSession)
-    (:to :app-music-library/LibraryGrant)
-    (:foreign-key :app-music-library/entityId))
+  (relation :app-ongaku-library/sessionCoveredByGrant
+    (:from :app-ongaku-library/PlaybackSession)
+    (:to :app-ongaku-library/LibraryGrant)
+    (:foreign-key :app-ongaku-library/entityId))
 
-  (action :app-music-library/catalog-album
-    (:target :app-music-library/Album)
+  (action :app-ongaku-library/catalog-album
+    (:target :app-ongaku-library/Album)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Add a new album to the library with its metadata and disc count."))
 
-  (action :app-music-library/mark-playback-denied
-    (:target :app-music-library/Track)
+  (action :app-ongaku-library/mark-playback-denied
+    (:target :app-ongaku-library/Track)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Set a track to the source/playback-denied state: visible but not playable."))
 
-  (action :app-music-library/start-playback-session
-    (:target :app-music-library/PlaybackSession)
+  (action :app-ongaku-library/start-playback-session
+    (:target :app-ongaku-library/PlaybackSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Open a new audio output session on the specified device."))
 
-  (action :app-music-library/revoke-library-grant
-    (:target :app-music-library/LibraryGrant)
+  (action :app-ongaku-library/revoke-library-grant
+    (:target :app-ongaku-library/LibraryGrant)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Revoke an active grant, preventing further library reads or playback."))
 
-  (action :app-music-library/register-artist
-    (:target :app-music-library/Artist)
+  (action :app-ongaku-library/register-artist
+    (:target :app-ongaku-library/Artist)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Add a new artist to the library catalog with sort name and album-artist flag."))

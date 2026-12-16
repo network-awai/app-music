@@ -1,7 +1,7 @@
 (ns music.seq
   "music 判定コア — itonami dapp bundle（pure, :effects #{}）。
 
-  トラックライブラリの判定（正本: src/app_music/model.cljk）:
+  トラックライブラリの判定（正本: src/app_ongaku/model.cljk）:
 
   - **2 つの capability は分ける**: media/library（列挙）と audio/playback
     （出力装置）。「再生だけのプレイヤーにライブラリの列挙をさせず、再生

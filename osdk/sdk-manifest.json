@@ -1,14 +1,14 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-music-v1",
-  "ontologyApiName": "networkAwaiAppMusic",
-  "ontologySha256": "98634f5405b15cb0a651ce1257ee9309073ba2708e19b346dfedbbcb7b1b1f44",
-  "ontologyMetadataSha256": "1e540e43ac34144467a36a30d530470c6250197dabf086f666d10b9a8d033260",
-  "sdkTreeSha256": "b5e35840a92899fbba15e95d3387cdd1ec134b7d54612249d5d35e2567551d0d",
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-ongaku-v1",
+  "ontologyApiName": "networkAwaiAppOngaku",
+  "ontologySha256": "1db3e94258c387d4eaf89f15f5163cafc9e5d5f81bffdd05e7037f132359f28a",
+  "ontologyMetadataSha256": "6efd086c48c1176b11d6a06c40e4197b7ee0569a611677925469d4b39eda6051",
+  "sdkTreeSha256": "9958314851519dac52c76d4b661a2b8a5c801f2bf34201d3c6cfa76bd1887b16",
   "fileCount": 18,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "f3acfd1b7624bbcc87b87cdb9fd6a1b17edccb141010db015e71254b26d45ab4"
+      "sha256": "f5abe032e53935d98653e5aa104261883d11b2923a379d92918fbd1de490a633"
     },
     {
       "path": "sdk/index.ts",
@@ -48,7 +48,7 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "37616c9bc72201ce9f5737cc8a1945efe1c195e27a3ea92d608677a186148977"
+      "sha256": "0e5ded4d6baa58a208c373827d5f478e9d37a823d45754117f51c9774712a59a"
     },
     {
       "path": "sdk/ontology/objects.ts",

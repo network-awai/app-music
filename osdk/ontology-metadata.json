@@ -862,7 +862,7 @@
       },
       "allPropertiesV2": {},
       "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-music under ADR-2608130100 and ADR-0093.",
+      "description": "Common governed interface for network-awai/app-ongaku under ADR-2608130100 and ADR-0093.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
@@ -1837,10 +1837,10 @@
     }
   },
   "ontology": {
-    "apiName": "networkAwaiAppMusic",
+    "apiName": "networkAwaiAppOngaku",
     "description": "Ontology for a track library on mokuroku, modelling albums, artists, tracks, playback sessions, and the two-capability split between library reading and audio output.",
     "displayName": "Music Library Ontology",
-    "rid": "ri.ontology.main.ontology.network-awai-app-music-v1"
+    "rid": "ri.ontology.main.ontology.network-awai-app-ongaku-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {

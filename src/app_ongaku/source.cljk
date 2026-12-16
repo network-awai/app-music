@@ -1,6 +1,6 @@
-(ns app-music.source
+(ns app-ongaku.source
   "The `media/library` seam. Nothing here decodes audio or touches a device."
-  (:require [app-music.model :as model]
+  (:require [app-ongaku.model :as model]
             [mokuroku.source :as source]))
 
 (defrecord LibrarySource [scope read-fn]

@@ -1,4 +1,4 @@
-# app-music
+# app-ongaku
 
 **Music, on [`mokuroku`](https://github.com/kotoba-lang/mokuroku).** A track
 library, in album order.

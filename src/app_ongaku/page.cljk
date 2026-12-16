@@ -1,5 +1,5 @@
-(ns app-music.page
-  (:require [app-music.model :as model]
+(ns app-ongaku.page
+  (:require [app-ongaku.model :as model]
             [mokuroku.catalog :as catalog]
             [mokuroku-ui.core :as mui]))
 
