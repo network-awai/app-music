@@ -2,9 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { ONTOLOGY_RID } from "./constants.mts";
+import { COMPANION_HEADERS, ONTOLOGY_RID } from "./constants.mts";
+import { companionTargets } from "./oac-companion.mts";
 import { getSchemaSummary, readIr } from "./runtime.mts";
 import * as sdk from "./sdk/dist/index.js";
+// The Awai VM CI (awai-pr-ci.mts) runs osdk.test.mts only, so it pulls in the action and Function suites.
+import "./actions.test.mts";
+import "./functions.test.mts";
 
 const osdkDir = import.meta.dirname;
 const USER_TYPES = ["Album", "Artist", "LibraryGrant", "Like", "PlayHistoryEntry", "PlaybackSession", "Playlist", "PlaylistEntry", "QueueItem", "Track"];
@@ -40,5 +44,9 @@ describe("network-awai/app-ongaku ontology", () => {
     const user = readFileSync(join(osdkDir, "ontology.oac.kotoba"), "utf8");
     assert.match(user, /\(:schema-version "kotoba\/oac\/v1"\)/);
     assert.deepEqual([...user.matchAll(/\(class :[\w-]+\/(\w+)/g)].map((m) => m[1]).sort(), USER_TYPES);
+  });
+
+  it("Kotoba OaC companion is byte-identical to the rendering of the compiled IR", () => {
+    for (const [path, text] of companionTargets(COMPANION_HEADERS)) assert.equal(readFileSync(path, "utf8"), text, path);
   });
 });
