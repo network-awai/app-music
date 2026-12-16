@@ -38,9 +38,10 @@ export function useOngakuObjects() {
       history: history.data ?? [],
       likes: likes.data ?? [],
       grants: grants.data ?? [],
-      loading: grants.isLoading && !grants.data,
+      // No grant list yet (first load or a refetch): not the same as "not allowed".
+      loading: grants.data === undefined,
     }),
-    [artists.data, albums.data, tracks.data, playlists.data, entries.data, sessions.data, queue.data, history.data, likes.data, grants.data, grants.isLoading],
+    [artists.data, albums.data, tracks.data, playlists.data, entries.data, sessions.data, queue.data, history.data, likes.data, grants.data],
   );
 }
 export type OngakuData = ReturnType<typeof useOngakuObjects>;
@@ -81,7 +82,7 @@ export function App() {
   ];
   return (
     <div className="kit-root">
-      <AppBar title="音楽" />
+      {tab === "library" && "id" in view ? null : <AppBar title="音楽" />}
       <main className="kit-main ongaku-main">
         {tab === "home" ? <HomeScreen data={data} player={player} /> : null}
         {tab === "library" ? <LibraryScreen data={data} player={player} view={view} onView={setView} /> : null}

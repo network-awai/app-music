@@ -7,9 +7,10 @@
 .ongaku-now{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
 .ongaku-seek,.ongaku-seek input{inline-size:min(90vw,420px)}
 .ongaku-controls{justify-content:center}
+.ongaku-track{flex-direction:column;align-items:stretch;gap:4px}
 .ongaku-track[aria-current=true]{background:color-mix(in srgb,var(--awai-primary,currentColor) 10%,transparent)}
 .ongaku-track-menu{flex-wrap:wrap;padding-inline-start:44px}
-.ongaku-mini{position:fixed;inset-inline:8px;inset-block-end:calc(80px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:8px 12px;z-index:3}
+.ongaku-mini{position:fixed;inset-inline:8px;max-inline-size:960px;margin-inline:auto;flex-direction:row;inset-block-end:calc(80px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:8px 12px;z-index:3}
 .ongaku-mini-title{background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
 .ongaku-fieldset{border:1px solid var(--awai-border);border-radius:12px;padding:12px;margin-block:12px}
 .ongaku-fieldset legend{padding-inline:4px;font-weight:500;font-size:.875rem}

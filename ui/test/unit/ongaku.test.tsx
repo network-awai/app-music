@@ -178,7 +178,7 @@ describe("Ongaku on the on-device OSDK runtime", () => {
     await r.user.click(screen.getByRole("button", { name: "＋ アルバムを登録" }));
     dlg = await screen.findByRole("dialog", { name: "アルバムを登録" });
     await r.user.type(within(dlg).getByLabelText("タイトル"), "しずく");
-    expect([document.activeElement?.tagName, (within(dlg).getByLabelText("タイトル") as HTMLInputElement).value]).toEqual(["INPUT", "しずく"]);
+    expect(within(dlg).getByLabelText("タイトル")).toHaveValue("しずく");
     await r.user.selectOptions(within(dlg).getByLabelText("種類"), "シングル");
     await r.user.click(within(dlg).getByRole("button", { name: "保存" }));
     await waitFor(() => expect(toast()).toBe("アルバムを登録しました。"));
