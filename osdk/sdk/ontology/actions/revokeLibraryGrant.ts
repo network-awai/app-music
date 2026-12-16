@@ -7,72 +7,31 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { LibraryGrant } from '../objects/LibraryGrant.js';
 
 export namespace revokeLibraryGrant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    createdAt: {
-      displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
+    actorKind: {
+      displayName: 'ActorKind';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    objectToModifyParameter: {
+      displayName: 'Modify object';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    grantedAt: {
-      displayName: 'GrantedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    grantsLibraryRead: {
-      displayName: 'GrantsLibraryRead';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    grantsPlayback: {
-      displayName: 'GrantsPlayback';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: ActionMetadata.DataType.Object<LibraryGrant>;
     };
     revokedAt: {
       displayName: 'RevokedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    updatedAt: {
-      displayName: 'UpdatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    validationDigest: {
-      displayName: 'ValidationDigest';
+    state: {
+      displayName: 'State';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,36 +39,22 @@ export namespace revokeLibraryGrant {
   };
 
   /**
-   * Revoke an active grant, preventing further library reads or playback.
+   * ongaku.grant.revoke: revoke an active grant; the capability stops at once.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly actorKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<LibraryGrant>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly revokedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly grantsLibraryRead: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly grantsPlayback: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly state: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revoke an active grant, preventing further library reads or playback.
+     * ongaku.grant.revoke: revoke an active grant; the capability stops at once.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeLibraryGrant.Params,
@@ -124,33 +69,21 @@ export namespace revokeLibraryGrant {
 }
 
 /**
- * Revoke an active grant, preventing further library reads or playback.
- *
- * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
- * can change the behavior of the applied action. If prefills are configured, null prevents them
- * from being applied. If a parameter modifies an object's property, null will clear the data from
- * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
- * @param {ActionParam.PrimitiveType<"boolean">} grantsLibraryRead
- * @param {ActionParam.PrimitiveType<"boolean">} grantsPlayback
- * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * ongaku.grant.revoke: revoke an active grant; the capability stops at once.
+ * @param {ActionParam.PrimitiveType<"string">} actorKind
+ * @param {ActionParam.ObjectType<LibraryGrant>} objectToModifyParameter
+ * @param {ActionParam.PrimitiveType<"timestamp">} revokedAt
+ * @param {ActionParam.PrimitiveType<"string">} state
  */
 export interface revokeLibraryGrant extends ActionDefinition<revokeLibraryGrant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeLibraryGrant';
-    description: 'Revoke an active grant, preventing further library reads or playback.';
-    displayName: 'Revoke Library Grant';
+    description: 'ongaku.grant.revoke: revoke an active grant; the capability stops at once.';
+    displayName: 'Revoke';
     modifiedEntities: {
       LibraryGrant: {
-        created: true;
-        modified: false;
+        created: false;
+        modified: true;
       };
     };
     parameters: revokeLibraryGrant.ParamsDefinition;

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Album } from './Album.js';
+import type { Track } from './Track.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,59 +17,26 @@ import type {
 } from '@osdk/client';
 
 export namespace Artist {
-  export type PropertyKeys =
-    | 'createdAt'
-    | 'egressPermitted'
-    | 'entityId'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'isAlbumArtist'
-    | 'name'
-    | 'sortName'
-    | 'updatedAt'
-    | 'validationDigest';
+  export type PropertyKeys = 'artistId' | 'createdAt' | 'name' | 'sortName' | 'updatedAt';
 
   export interface Links {
-    readonly artist: $SingleLinkAccessor<Album>;
+    readonly albums: Album.ObjectSet;
+    readonly tracks: Track.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ArtistId'
+     */
+    readonly artistId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EgressPermitted'
-     */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionMode'
-     */
-    readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceStatus'
-     */
-    readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsAlbumArtist'
-     */
-    readonly isAlbumArtist: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,12 +55,6 @@ export namespace Artist {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationDigest'
-     */
-    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -114,16 +76,16 @@ export interface Artist extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Artist';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'artistId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Artist.ObjectSet;
     props: Artist.Props;
     linksType: Artist.Links;
     strictProps: Artist.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'artistId';
     apiName: 'Artist';
-    description: 'A performing or recording artist; compilations file under the album-artist.';
+    description: 'A performing or recording artist; compilations file under the album artist.';
     displayName: 'Artist';
     icon: {
       type: 'blueprint';
@@ -131,55 +93,28 @@ export interface Artist extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {
-      DomainGovernedArtifact: {};
-    };
-    inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
     links: {
-      artist: $ObjectMetadata.Link<Album, false>;
+      albums: $ObjectMetadata.Link<Album, true>;
+      tracks: $ObjectMetadata.Link<Track, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'artistId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtistId'
+       */
+      artistId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EgressPermitted'
-       */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionMode'
-       */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceStatus'
-       */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsAlbumArtist'
-       */
-      isAlbumArtist: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,16 +133,10 @@ export interface Artist extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationDigest'
-       */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Artist';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'name';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +146,7 @@ export const Artist = {
   type: 'object',
   apiName: 'Artist',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'artistId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Artist',

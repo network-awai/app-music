@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Track } from './Track.js';
 import type { Artist } from './Artist.js';
+import type { Track } from './Track.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +18,10 @@ import type {
 
 export namespace Album {
   export type PropertyKeys =
-    | 'catalogedAt'
-    | 'createdAt'
-    | 'egressPermitted'
-    | 'entityId'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'isCompilation'
-    | 'releaseYear'
-    | 'title'
-    | 'totalDiscs'
-    | 'updatedAt'
-    | 'validationDigest';
+    'albumId' | 'artistId' | 'createdAt' | 'kind' | 'releaseYear' | 'title' | 'totalDiscs' | 'updatedAt';
 
   export interface Links {
-    readonly albums: Artist.ObjectSet;
+    readonly artist: $SingleLinkAccessor<Artist>;
     readonly tracks: Track.ObjectSet;
   }
 
@@ -40,9 +29,15 @@ export namespace Album {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogedAt'
+     *   display name: 'AlbumId'
      */
-    readonly catalogedAt: $PropType['timestamp'] | undefined;
+    readonly albumId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtistId'
+     */
+    readonly artistId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,33 +47,9 @@ export namespace Album {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'Kind'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionMode'
-     */
-    readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceStatus'
-     */
-    readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsCompilation'
-     */
-    readonly isCompilation: $PropType['boolean'] | undefined;
+    readonly kind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +74,6 @@ export namespace Album {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationDigest'
-     */
-    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,16 +95,16 @@ export interface Album extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Album';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'albumId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Album.ObjectSet;
     props: Album.Props;
     linksType: Album.Links;
     strictProps: Album.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'albumId';
     apiName: 'Album';
-    description: 'A release in the library, ordered by artist then album title then sequence-key.';
+    description: 'A release (album, single, EP or compilation) by its album artist.';
     displayName: 'Album';
     icon: {
       type: 'blueprint';
@@ -147,26 +112,28 @@ export interface Album extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {
-      DomainGovernedArtifact: {};
-    };
-    inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
     links: {
-      albums: $ObjectMetadata.Link<Artist, true>;
+      artist: $ObjectMetadata.Link<Artist, false>;
       tracks: $ObjectMetadata.Link<Track, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'albumId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogedAt'
+       *   display name: 'AlbumId'
        */
-      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      albumId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtistId'
+       */
+      artistId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,33 +143,9 @@ export interface Album extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'Kind'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionMode'
-       */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceStatus'
-       */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsCompilation'
-       */
-      isCompilation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,16 +170,10 @@ export interface Album extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationDigest'
-       */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Album';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'title';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +183,7 @@ export const Album = {
   type: 'object',
   apiName: 'Album',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'albumId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Album',

@@ -1,176 +1,69 @@
 {
   "actionTypes": {
-    "catalog-album": {
-      "apiName": "catalog-album",
-      "description": "Add a new album to the library with its metadata and disc count.",
-      "displayName": "Catalog Album",
+    "add-to-playlist": {
+      "apiName": "add-to-playlist",
+      "description": "ongaku.playlist-entry.add: add a track at a position (appends when position equals the length).",
+      "displayName": "Save to playlist",
       "operations": [
         {
-          "objectTypeApiName": "Album",
+          "objectTypeApiName": "PlaylistEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "catalogedAt": {
+        "addedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CatalogedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
+          "displayName": "AddedAt",
           "required": true,
           "typeClasses": []
         },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "entryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
+          "displayName": "EntryId",
           "required": true,
           "typeClasses": []
         },
-        "executionMode": {
+        "playlistId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isCompilation": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompilation",
+          "displayName": "PlaylistId",
           "required": true,
           "typeClasses": []
         },
-        "releaseYear": {
+        "position": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ReleaseYear",
+          "displayName": "Position",
           "required": true,
           "typeClasses": []
         },
-        "title": {
+        "trackId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Title",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalDiscs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TotalDiscs",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "TrackId",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.catalog-album",
+      "rid": "ri.action.add-to-playlist",
       "status": "ACTIVE"
     },
-    "mark-playback-denied": {
-      "apiName": "mark-playback-denied",
-      "description": "Set a track to the source/playback-denied state: visible but not playable.",
-      "displayName": "Mark Playback Denied",
+    "add-track": {
+      "apiName": "add-track",
+      "description": "ongaku.track.add: add a track to an album; its sequence key is derived.",
+      "displayName": "Add track",
       "operations": [
         {
           "objectTypeApiName": "Track",
@@ -178,6 +71,24 @@
         }
       ],
       "parameters": {
+        "albumId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AlbumId",
+          "required": true,
+          "typeClasses": []
+        },
+        "artistId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtistId",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,110 +107,12 @@
           "required": true,
           "typeClasses": []
         },
-        "durationSeconds": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DurationSeconds",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "playbackDenied": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PlaybackDenied",
-          "required": false,
-          "typeClasses": []
-        },
-        "sequenceKey": {
+        "durationMs": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SequenceKey",
+          "displayName": "DurationMs",
           "required": false,
           "typeClasses": []
         },
@@ -309,6 +122,24 @@
           },
           "description": "",
           "displayName": "Title",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 300,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "trackId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrackId",
           "required": true,
           "typeClasses": []
         },
@@ -320,6 +151,172 @@
           "displayName": "TrackNumber",
           "required": true,
           "typeClasses": []
+        }
+      },
+      "rid": "ri.action.add-track",
+      "status": "ACTIVE"
+    },
+    "catalog-album": {
+      "apiName": "catalog-album",
+      "description": "ongaku.album.add: add a release by a known artist.",
+      "displayName": "Add album",
+      "operations": [
+        {
+          "objectTypeApiName": "Album",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "albumId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AlbumId",
+          "required": true,
+          "typeClasses": []
+        },
+        "artistId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtistId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "kind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Kind",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "album",
+                    "value": "album"
+                  },
+                  {
+                    "displayName": "single",
+                    "value": "single"
+                  },
+                  {
+                    "displayName": "ep",
+                    "value": "ep"
+                  },
+                  {
+                    "displayName": "compilation",
+                    "value": "compilation"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "releaseYear": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ReleaseYear",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 300,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "totalDiscs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalDiscs",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.catalog-album",
+      "status": "ACTIVE"
+    },
+    "change-rating": {
+      "apiName": "change-rating",
+      "description": "ongaku.like.change: switch between like and dislike.",
+      "displayName": "Change rating",
+      "operations": [
+        {
+          "objectTypeApiName": "Like",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Like",
+            "objectTypeApiName": "Like",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "rating": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Rating",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "like",
+                    "value": "like"
+                  },
+                  {
+                    "displayName": "dislike",
+                    "value": "dislike"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "updatedAt": {
           "dataType": {
@@ -327,29 +324,20 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.mark-playback-denied",
+      "rid": "ri.action.change-rating",
       "status": "ACTIVE"
     },
-    "register-artist": {
-      "apiName": "register-artist",
-      "description": "Add a new artist to the library catalog with sort name and album-artist flag.",
-      "displayName": "Register Artist",
+    "create-playlist": {
+      "apiName": "create-playlist",
+      "description": "ongaku.playlist.create: create a private playlist.",
+      "displayName": "New playlist",
       "operations": [
         {
-          "objectTypeApiName": "Artist",
+          "objectTypeApiName": "Playlist",
           "type": "createObject"
         }
       ],
@@ -363,94 +351,22 @@
           "required": true,
           "typeClasses": []
         },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "description": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
+          "displayName": "Description",
+          "required": false,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
+                "lte": 5000,
+                "type": "text"
               }
             }
           }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isAlbumArtist": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAlbumArtist",
-          "required": true,
-          "typeClasses": []
         },
         "name": {
           "dataType": {
@@ -459,14 +375,203 @@
           "description": "",
           "displayName": "Name",
           "required": true,
-          "typeClasses": []
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 150,
+                "type": "text"
+              }
+            }
+          }
         },
-        "sortName": {
+        "ownerHandle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SortName",
+          "displayName": "OwnerHandle",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "configuredFailureMessage": "Invalid input",
+                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "playlistId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlaylistId",
+          "required": true,
+          "typeClasses": []
+        },
+        "visibility": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Visibility",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "private",
+                    "value": "private"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.create-playlist",
+      "status": "ACTIVE"
+    },
+    "delete-library-grant": {
+      "apiName": "delete-library-grant",
+      "description": "ongaku.grant.delete: delete a revoked grant record.",
+      "displayName": "Forget grant",
+      "operations": [
+        {
+          "objectTypeApiName": "LibraryGrant",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "LibraryGrant",
+            "objectTypeApiName": "LibraryGrant",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-library-grant",
+      "status": "ACTIVE"
+    },
+    "delete-playback-session": {
+      "apiName": "delete-playback-session",
+      "description": "ongaku.session.delete: delete a stopped session with an empty queue.",
+      "displayName": "Forget session",
+      "operations": [
+        {
+          "objectTypeApiName": "PlaybackSession",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "PlaybackSession",
+            "objectTypeApiName": "PlaybackSession",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-playback-session",
+      "status": "ACTIVE"
+    },
+    "delete-playlist": {
+      "apiName": "delete-playlist",
+      "description": "ongaku.playlist.delete: delete an empty playlist.",
+      "displayName": "Delete playlist",
+      "operations": [
+        {
+          "objectTypeApiName": "Playlist",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Playlist",
+            "objectTypeApiName": "Playlist",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-playlist",
+      "status": "ACTIVE"
+    },
+    "edit-playlist": {
+      "apiName": "edit-playlist",
+      "description": "ongaku.playlist.edit: rename a playlist or change its description.",
+      "displayName": "Edit playlist",
+      "operations": [
+        {
+          "objectTypeApiName": "Playlist",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "description": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Description",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "lte": 5000,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 150,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Playlist",
+            "objectTypeApiName": "Playlist",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
           "required": true,
           "typeClasses": []
         },
@@ -476,26 +581,170 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-artist",
+      "rid": "ri.action.edit-playlist",
       "status": "ACTIVE"
     },
-    "revoke-library-grant": {
-      "apiName": "revoke-library-grant",
-      "description": "Revoke an active grant, preventing further library reads or playback.",
-      "displayName": "Revoke Library Grant",
+    "end-playback-session": {
+      "apiName": "end-playback-session",
+      "description": "ongaku.session.end: stop audio output.",
+      "displayName": "Stop",
+      "operations": [
+        {
+          "objectTypeApiName": "PlaybackSession",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "endedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "PlaybackSession",
+            "objectTypeApiName": "PlaybackSession",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "state": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "State",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "stopped",
+                    "value": "stopped"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.end-playback-session",
+      "status": "ACTIVE"
+    },
+    "enqueue-track": {
+      "apiName": "enqueue-track",
+      "description": "ongaku.queue.add: add a playable track to a running session's queue (Play next = position 0).",
+      "displayName": "Add to queue",
+      "operations": [
+        {
+          "objectTypeApiName": "QueueItem",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "addedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AddedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "position": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Position",
+          "required": true,
+          "typeClasses": []
+        },
+        "queueItemId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QueueItemId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "source": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Source",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "manual",
+                    "value": "manual"
+                  },
+                  {
+                    "displayName": "album",
+                    "value": "album"
+                  },
+                  {
+                    "displayName": "playlist",
+                    "value": "playlist"
+                  },
+                  {
+                    "displayName": "radio",
+                    "value": "radio"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "trackId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrackId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.enqueue-track",
+      "status": "ACTIVE"
+    },
+    "grant-library-access": {
+      "apiName": "grant-library-access",
+      "description": "ongaku.grant.create: a person grants one capability (library-read or audio-output).",
+      "displayName": "Allow",
       "operations": [
         {
           "objectTypeApiName": "LibraryGrant",
@@ -503,39 +752,12 @@
         }
       ],
       "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "actorKind": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
+          "displayName": "ActorKind",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -543,12 +765,8 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
+                    "displayName": "human",
+                    "value": "human"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -557,12 +775,12 @@
             }
           }
         },
-        "governanceStatus": {
+        "capability": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
+          "displayName": "Capability",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -570,20 +788,12 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "admitted",
-                    "value": "admitted"
+                    "displayName": "library-read",
+                    "value": "library-read"
                   },
                   {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
+                    "displayName": "audio-output",
+                    "value": "audio-output"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -591,6 +801,15 @@
               }
             }
           }
+        },
+        "grantId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GrantId",
+          "required": true,
+          "typeClasses": []
         },
         "grantedAt": {
           "dataType": {
@@ -601,32 +820,95 @@
           "required": true,
           "typeClasses": []
         },
-        "grantsLibraryRead": {
+        "ownerHandle": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GrantsLibraryRead",
+          "displayName": "OwnerHandle",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "configuredFailureMessage": "Invalid input",
+                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "state": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "State",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "active",
+                    "value": "active"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.grant-library-access",
+      "status": "ACTIVE"
+    },
+    "mark-playback-denied": {
+      "apiName": "mark-playback-denied",
+      "description": "ongaku.track.deny: keep a track visible but not playable.",
+      "displayName": "Mark not playable",
+      "operations": [
+        {
+          "objectTypeApiName": "Track",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Track",
+            "objectTypeApiName": "Track",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
           "required": true,
           "typeClasses": []
         },
-        "grantsPlayback": {
+        "playbackState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GrantsPlayback",
+          "displayName": "PlaybackState",
           "required": true,
-          "typeClasses": []
-        },
-        "revokedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RevokedAt",
-          "required": false,
-          "typeClasses": []
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "playback-denied",
+                    "value": "playback-denied"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "updatedAt": {
           "dataType": {
@@ -634,29 +916,90 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.revoke-library-grant",
+      "rid": "ri.action.mark-playback-denied",
       "status": "ACTIVE"
     },
-    "start-playback-session": {
-      "apiName": "start-playback-session",
-      "description": "Open a new audio output session on the specified device.",
-      "displayName": "Start Playback Session",
+    "move-playlist-entry": {
+      "apiName": "move-playlist-entry",
+      "description": "ongaku.playlist-entry.move: move an entry to another position.",
+      "displayName": "Move in playlist",
       "operations": [
         {
-          "objectTypeApiName": "PlaybackSession",
+          "objectTypeApiName": "PlaylistEntry",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "PlaylistEntry",
+            "objectTypeApiName": "PlaylistEntry",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "position": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Position",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.move-playlist-entry",
+      "status": "ACTIVE"
+    },
+    "move-queue-item": {
+      "apiName": "move-queue-item",
+      "description": "ongaku.queue.move: move a queued track to another position.",
+      "displayName": "Move in queue",
+      "operations": [
+        {
+          "objectTypeApiName": "QueueItem",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "QueueItem",
+            "objectTypeApiName": "QueueItem",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "position": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Position",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.move-queue-item",
+      "status": "ACTIVE"
+    },
+    "rate-track": {
+      "apiName": "rate-track",
+      "description": "ongaku.like.add: thumbs up or down on a track (one rating per user and track).",
+      "displayName": "Like / dislike",
+      "operations": [
+        {
+          "objectTypeApiName": "Like",
           "type": "createObject"
         }
       ],
@@ -670,39 +1013,430 @@
           "required": true,
           "typeClasses": []
         },
-        "egressPermitted": {
+        "likeId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EgressPermitted",
+          "displayName": "LikeId",
           "required": true,
           "typeClasses": []
         },
-        "endedAt": {
+        "ownerHandle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OwnerHandle",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "configuredFailureMessage": "Invalid input",
+                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "rating": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Rating",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "like",
+                    "value": "like"
+                  },
+                  {
+                    "displayName": "dislike",
+                    "value": "dislike"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "trackId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrackId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.rate-track",
+      "status": "ACTIVE"
+    },
+    "record-play": {
+      "apiName": "record-play",
+      "description": "ongaku.history.record: record that a track played (counted after 30 s or the whole track).",
+      "displayName": "Record play",
+      "operations": [
+        {
+          "objectTypeApiName": "PlayHistoryEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "ownerHandle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OwnerHandle",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "configuredFailureMessage": "Invalid input",
+                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "playId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlayId",
+          "required": true,
+          "typeClasses": []
+        },
+        "playedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EndedAt",
+          "displayName": "PlayedAt",
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "playedMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PlayedMs",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
+          "displayName": "SessionId",
           "required": true,
           "typeClasses": []
         },
-        "executionMode": {
+        "trackId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
+          "displayName": "TrackId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-play",
+      "status": "ACTIVE"
+    },
+    "register-artist": {
+      "apiName": "register-artist",
+      "description": "ongaku.artist.add: add an artist to the library (needs library-read).",
+      "displayName": "Add artist",
+      "operations": [
+        {
+          "objectTypeApiName": "Artist",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "artistId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtistId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 200,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "sortName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SortName",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 200,
+                "type": "text"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.register-artist",
+      "status": "ACTIVE"
+    },
+    "remove-album": {
+      "apiName": "remove-album",
+      "description": "ongaku.album.remove: remove an album with no tracks left.",
+      "displayName": "Remove album",
+      "operations": [
+        {
+          "objectTypeApiName": "Album",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Album",
+            "objectTypeApiName": "Album",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-album",
+      "status": "ACTIVE"
+    },
+    "remove-artist": {
+      "apiName": "remove-artist",
+      "description": "ongaku.artist.remove: remove an artist with no albums or tracks left.",
+      "displayName": "Remove artist",
+      "operations": [
+        {
+          "objectTypeApiName": "Artist",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Artist",
+            "objectTypeApiName": "Artist",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-artist",
+      "status": "ACTIVE"
+    },
+    "remove-from-history": {
+      "apiName": "remove-from-history",
+      "description": "ongaku.history.remove: remove one play from listening history.",
+      "displayName": "Remove from history",
+      "operations": [
+        {
+          "objectTypeApiName": "PlayHistoryEntry",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "PlayHistoryEntry",
+            "objectTypeApiName": "PlayHistoryEntry",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-from-history",
+      "status": "ACTIVE"
+    },
+    "remove-from-playlist": {
+      "apiName": "remove-from-playlist",
+      "description": "ongaku.playlist-entry.remove: remove one entry from a playlist.",
+      "displayName": "Remove from playlist",
+      "operations": [
+        {
+          "objectTypeApiName": "PlaylistEntry",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "PlaylistEntry",
+            "objectTypeApiName": "PlaylistEntry",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-from-playlist",
+      "status": "ACTIVE"
+    },
+    "remove-from-queue": {
+      "apiName": "remove-from-queue",
+      "description": "ongaku.queue.remove: remove a track from the queue.",
+      "displayName": "Remove from queue",
+      "operations": [
+        {
+          "objectTypeApiName": "QueueItem",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "QueueItem",
+            "objectTypeApiName": "QueueItem",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-from-queue",
+      "status": "ACTIVE"
+    },
+    "remove-rating": {
+      "apiName": "remove-rating",
+      "description": "ongaku.like.remove: clear the rating.",
+      "displayName": "Remove rating",
+      "operations": [
+        {
+          "objectTypeApiName": "Like",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Like",
+            "objectTypeApiName": "Like",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-rating",
+      "status": "ACTIVE"
+    },
+    "remove-track": {
+      "apiName": "remove-track",
+      "description": "ongaku.track.remove: remove a track that is in no playlist and no queue.",
+      "displayName": "Remove track",
+      "operations": [
+        {
+          "objectTypeApiName": "Track",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Track",
+            "objectTypeApiName": "Track",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-track",
+      "status": "ACTIVE"
+    },
+    "restore-playback": {
+      "apiName": "restore-playback",
+      "description": "ongaku.track.allow: make a playback-denied track playable again.",
+      "displayName": "Mark playable",
+      "operations": [
+        {
+          "objectTypeApiName": "Track",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Track",
+            "objectTypeApiName": "Track",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "playbackState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlaybackState",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -710,12 +1444,8 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
+                    "displayName": "playable",
+                    "value": "playable"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -724,12 +1454,36 @@
             }
           }
         },
-        "governanceStatus": {
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.restore-playback",
+      "status": "ACTIVE"
+    },
+    "revoke-library-grant": {
+      "apiName": "revoke-library-grant",
+      "description": "ongaku.grant.revoke: revoke an active grant; the capability stops at once.",
+      "displayName": "Revoke",
+      "operations": [
+        {
+          "objectTypeApiName": "LibraryGrant",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "actorKind": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
+          "displayName": "ActorKind",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -737,20 +1491,12 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "admitted",
-                    "value": "admitted"
+                    "displayName": "human",
+                    "value": "human"
                   },
                   {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
+                    "displayName": "agent",
+                    "value": "agent"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -759,22 +1505,245 @@
             }
           }
         },
-        "isActive": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "LibraryGrant",
+            "objectTypeApiName": "LibraryGrant",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "revokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "state": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "State",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "revoked",
+                    "value": "revoked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.revoke-library-grant",
+      "status": "ACTIVE"
+    },
+    "set-playlist-visibility": {
+      "apiName": "set-playlist-visibility",
+      "description": "ongaku.playlist.visibility: private, unlisted (link) or public. Unlisted and public are admitted only by the KOTOBA-164 consent gate.",
+      "displayName": "Change privacy",
+      "operations": [
+        {
+          "objectTypeApiName": "Playlist",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "actorKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorKind",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "consentExpiresAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConsentExpiresAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentRecordDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentRecordDigest",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "configuredFailureMessage": "Invalid input",
+                "regex": "^[0-9a-f]{64}$",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Playlist",
+            "objectTypeApiName": "Playlist",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "ownerConfirmed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OwnerConfirmed",
           "required": true,
           "typeClasses": []
         },
-        "outputDevice": {
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "visibility": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutputDevice",
-          "required": false,
+          "displayName": "Visibility",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "private",
+                    "value": "private"
+                  },
+                  {
+                    "displayName": "unlisted",
+                    "value": "unlisted"
+                  },
+                  {
+                    "displayName": "public",
+                    "value": "public"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.set-playlist-visibility",
+      "status": "ACTIVE"
+    },
+    "start-playback-session": {
+      "apiName": "start-playback-session",
+      "description": "ongaku.session.start: start audio output on a device (needs an active audio-output grant and a playable track).",
+      "displayName": "Play",
+      "operations": [
+        {
+          "objectTypeApiName": "PlaybackSession",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "currentTrackId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentTrackId",
+          "required": true,
+          "typeClasses": []
+        },
+        "deviceHandle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeviceHandle",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "configuredFailureMessage": "Invalid input",
+                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "ownerHandle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OwnerHandle",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "configuredFailureMessage": "Invalid input",
+                "regex": "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
           "typeClasses": []
         },
         "startedAt": {
@@ -786,163 +1755,384 @@
           "required": true,
           "typeClasses": []
         },
+        "state": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "State",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "playing",
+                    "value": "playing"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.start-playback-session",
+      "status": "ACTIVE"
+    },
+    "update-album": {
+      "apiName": "update-album",
+      "description": "ongaku.album.update: change title, kind, year or disc count.",
+      "displayName": "Edit album",
+      "operations": [
+        {
+          "objectTypeApiName": "Album",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "kind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Kind",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "album",
+                    "value": "album"
+                  },
+                  {
+                    "displayName": "single",
+                    "value": "single"
+                  },
+                  {
+                    "displayName": "ep",
+                    "value": "ep"
+                  },
+                  {
+                    "displayName": "compilation",
+                    "value": "compilation"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Album",
+            "objectTypeApiName": "Album",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "releaseYear": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ReleaseYear",
+          "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 300,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "totalDiscs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalDiscs",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.start-playback-session",
+      "rid": "ri.action.update-album",
+      "status": "ACTIVE"
+    },
+    "update-artist": {
+      "apiName": "update-artist",
+      "description": "ongaku.artist.update: rename an artist or change its sort name.",
+      "displayName": "Edit artist",
+      "operations": [
+        {
+          "objectTypeApiName": "Artist",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 200,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Artist",
+            "objectTypeApiName": "Artist",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "sortName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SortName",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 200,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-artist",
+      "status": "ACTIVE"
+    },
+    "update-playback": {
+      "apiName": "update-playback",
+      "description": "ongaku.session.update: play, pause, seek or change the current track.",
+      "displayName": "Play / pause / seek / skip",
+      "operations": [
+        {
+          "objectTypeApiName": "PlaybackSession",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "currentTrackId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentTrackId",
+          "required": false,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "PlaybackSession",
+            "objectTypeApiName": "PlaybackSession",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "positionMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PositionMs",
+          "required": false,
+          "typeClasses": []
+        },
+        "state": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "State",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "playing",
+                    "value": "playing"
+                  },
+                  {
+                    "displayName": "paused",
+                    "value": "paused"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-playback",
+      "status": "ACTIVE"
+    },
+    "update-track": {
+      "apiName": "update-track",
+      "description": "ongaku.track.update: change title, disc or track number (the sequence key follows).",
+      "displayName": "Edit track",
+      "operations": [
+        {
+          "objectTypeApiName": "Track",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "discNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DiscNumber",
+          "required": false,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Track",
+            "objectTypeApiName": "Track",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "gte": 1,
+                "lte": 300,
+                "type": "text"
+              }
+            }
+          }
+        },
+        "trackNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TrackNumber",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-track",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
-  "interfaceTypes": {
-    "DomainGovernedArtifact": {
-      "allExtendsInterfaces": [],
-      "allLinks": {},
-      "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
-          "typeClasses": []
-        },
-        "executionMode": {
-          "apiName": "executionMode",
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "apiName": "validationDigest",
-          "dataType": {
-            "type": "string"
-          },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
-          "typeClasses": []
-        }
-      },
-      "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-ongaku under ADR-2608130100 and ADR-0093.",
-      "displayName": "DomainGovernedArtifact",
-      "extendsInterfaces": [],
-      "implementedByObjectTypes": [],
-      "links": {},
-      "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
-          "typeClasses": []
-        },
-        "executionMode": {
-          "apiName": "executionMode",
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "apiName": "validationDigest",
-          "dataType": {
-            "type": "string"
-          },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
-          "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
-          "typeClasses": []
-        }
-      },
-      "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
-    }
-  },
+  "interfaceTypes": {},
   "objectTypes": {
     "Album": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
+        {
+          "apiName": "artist",
+          "cardinality": "ONE",
+          "displayName": "artist",
+          "foreignKeyPropertyApiName": "artistId",
+          "linkTypeRid": "ri.Artist.ongaku-artist-albums.Album",
+          "objectTypeApiName": "Artist",
+          "status": "ACTIVE"
+        },
         {
           "apiName": "tracks",
           "cardinality": "MANY",
           "displayName": "tracks",
-          "linkTypeRid": "ri.Album.album-contains-tracks.Track",
+          "linkTypeRid": "ri.Album.ongaku-album-tracks.Track",
           "objectTypeApiName": "Track",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "albums",
-          "cardinality": "MANY",
-          "displayName": "albums",
-          "linkTypeRid": "ri.Album.album-filed-under-artist.Artist",
-          "objectTypeApiName": "Artist",
           "status": "ACTIVE"
         }
       ],
@@ -950,7 +2140,7 @@
         "aliases": [],
         "apiName": "Album",
         "datasources": [],
-        "description": "A release in the library, ordered by artist then album title then sequence-key.",
+        "description": "A release (album, single, EP or compilation) by its album artist.",
         "displayName": "Album",
         "icon": {
           "color": "#2D72D2",
@@ -958,14 +2148,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "albumId",
         "properties": {
-          "catalogedAt": {
+          "albumId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CatalogedAt",
-            "rid": "ri.Album.catalogedAt",
+            "displayName": "AlbumId",
+            "rid": "ri.Album.albumId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artistId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtistId",
+            "rid": "ri.Album.artistId",
             "status": {
               "type": "active"
             },
@@ -984,60 +2186,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.Album.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
+          "kind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.Album.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.Album.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.Album.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isCompilation": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCompilation",
-            "rid": "ri.Album.isCompilation",
+            "displayName": "Kind",
+            "rid": "ri.Album.kind",
             "status": {
               "type": "active"
             },
@@ -1091,44 +2245,32 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.Album.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Album",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "title"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Artist": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "artist",
-          "cardinality": "ONE",
-          "displayName": "artist",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Album.album-filed-under-artist.Artist",
+          "apiName": "albums",
+          "cardinality": "MANY",
+          "displayName": "albums",
+          "linkTypeRid": "ri.Artist.ongaku-artist-albums.Album",
           "objectTypeApiName": "Album",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "tracks",
+          "cardinality": "MANY",
+          "displayName": "tracks",
+          "linkTypeRid": "ri.Artist.ongaku-artist-tracks.Track",
+          "objectTypeApiName": "Track",
           "status": "ACTIVE"
         }
       ],
@@ -1136,7 +2278,7 @@
         "aliases": [],
         "apiName": "Artist",
         "datasources": [],
-        "description": "A performing or recording artist; compilations file under the album-artist.",
+        "description": "A performing or recording artist; compilations file under the album artist.",
         "displayName": "Artist",
         "icon": {
           "color": "#2D72D2",
@@ -1144,74 +2286,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "artistId",
         "properties": {
+          "artistId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtistId",
+            "rid": "ri.Artist.artistId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.Artist.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.Artist.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.Artist.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.Artist.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.Artist.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isAlbumArtist": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAlbumArtist",
-            "rid": "ri.Artist.isAlbumArtist",
             "status": {
               "type": "active"
             },
@@ -1253,52 +2347,23 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.Artist.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Artist",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "name"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LibraryGrant": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "session",
-          "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PlaybackSession.session-covered-by-grant.LibraryGrant",
-          "objectTypeApiName": "PlaybackSession",
-          "status": "ACTIVE"
-        }
-      ],
+      "implementsInterfaces2": {},
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "LibraryGrant",
         "datasources": [],
-        "description": "A permission grant governing whether library enumeration or audio playback is allowed.",
+        "description": "Grants one capability: `library-read` (list the library) or `audio-output` (play). Revoked grants stop the capability at once.",
         "displayName": "Library Grant",
         "icon": {
           "color": "#2D72D2",
@@ -1306,62 +2371,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "grantId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.LibraryGrant.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.LibraryGrant.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
+          "actorKind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.LibraryGrant.entityId",
+            "displayName": "ActorKind",
+            "rid": "ri.LibraryGrant.actorKind",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "capability": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.LibraryGrant.executionMode",
+            "displayName": "Capability",
+            "rid": "ri.LibraryGrant.capability",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "grantId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.LibraryGrant.governanceStatus",
+            "displayName": "GrantId",
+            "rid": "ri.LibraryGrant.grantId",
             "status": {
               "type": "active"
             },
@@ -1380,24 +2421,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grantsLibraryRead": {
+          "ownerHandle": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "GrantsLibraryRead",
-            "rid": "ri.LibraryGrant.grantsLibraryRead",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "grantsPlayback": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GrantsPlayback",
-            "rid": "ri.LibraryGrant.grantsPlayback",
+            "displayName": "OwnerHandle",
+            "rid": "ri.LibraryGrant.ownerHandle",
             "status": {
               "type": "active"
             },
@@ -1416,24 +2445,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.LibraryGrant.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
+          "state": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ValidationDigest",
-            "rid": "ri.LibraryGrant.validationDigest",
+            "displayName": "State",
+            "rid": "ri.LibraryGrant.state",
             "status": {
               "type": "active"
             },
@@ -1443,36 +2460,260 @@
         },
         "rid": "ri.LibraryGrant",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "grantId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "PlaybackSession": {
+    "Like": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
           "apiName": "track",
           "cardinality": "ONE",
           "displayName": "track",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Track.track-played-in-session.PlaybackSession",
+          "foreignKeyPropertyApiName": "trackId",
+          "linkTypeRid": "ri.Track.ongaku-track-likes.Like",
+          "objectTypeApiName": "Track",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Like",
+        "datasources": [],
+        "description": "Thumbs up or down on a track by one user (one rating per user and track).",
+        "displayName": "Like",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "likeId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Like.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "likeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LikeId",
+            "rid": "ri.Like.likeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ownerHandle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OwnerHandle",
+            "rid": "ri.Like.ownerHandle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rating": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Rating",
+            "rid": "ri.Like.rating",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackId",
+            "rid": "ri.Like.trackId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Like.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Like",
+        "status": "ACTIVE",
+        "titleProperty": "likeId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PlayHistoryEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "session",
+          "cardinality": "ONE",
+          "displayName": "session",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.PlaybackSession.ongaku-session-history.PlayHistoryEntry",
+          "objectTypeApiName": "PlaybackSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "track",
+          "cardinality": "ONE",
+          "displayName": "track",
+          "foreignKeyPropertyApiName": "trackId",
+          "linkTypeRid": "ri.Track.ongaku-track-history.PlayHistoryEntry",
+          "objectTypeApiName": "Track",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PlayHistoryEntry",
+        "datasources": [],
+        "description": "One play of a track (listening history). Immutable; the user can remove it from history.",
+        "displayName": "Play",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "playId",
+        "properties": {
+          "ownerHandle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OwnerHandle",
+            "rid": "ri.PlayHistoryEntry.ownerHandle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "playId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlayId",
+            "rid": "ri.PlayHistoryEntry.playId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "playedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PlayedAt",
+            "rid": "ri.PlayHistoryEntry.playedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "playedMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PlayedMs",
+            "rid": "ri.PlayHistoryEntry.playedMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.PlayHistoryEntry.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackId",
+            "rid": "ri.PlayHistoryEntry.trackId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PlayHistoryEntry",
+        "status": "ACTIVE",
+        "titleProperty": "playId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PlaybackSession": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "queue",
+          "cardinality": "MANY",
+          "displayName": "queue",
+          "linkTypeRid": "ri.PlaybackSession.ongaku-session-queue.QueueItem",
+          "objectTypeApiName": "QueueItem",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "currentTrack",
+          "cardinality": "ONE",
+          "displayName": "currentTrack",
+          "foreignKeyPropertyApiName": "currentTrackId",
+          "linkTypeRid": "ri.Track.ongaku-session-current-track.PlaybackSession",
           "objectTypeApiName": "Track",
           "status": "ACTIVE"
         },
         {
-          "apiName": "grants",
+          "apiName": "plays",
           "cardinality": "MANY",
-          "displayName": "grants",
-          "linkTypeRid": "ri.PlaybackSession.session-covered-by-grant.LibraryGrant",
-          "objectTypeApiName": "LibraryGrant",
+          "displayName": "plays",
+          "linkTypeRid": "ri.PlaybackSession.ongaku-session-history.PlayHistoryEntry",
+          "objectTypeApiName": "PlayHistoryEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1480,7 +2721,7 @@
         "aliases": [],
         "apiName": "PlaybackSession",
         "datasources": [],
-        "description": "An active or historical audio output session driving the device.",
+        "description": "Audio output on one device: what plays now, where in the track, and whether it plays, pauses or stopped.",
         "displayName": "Playback Session",
         "icon": {
           "color": "#2D72D2",
@@ -1488,26 +2729,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "sessionId",
         "properties": {
-          "createdAt": {
+          "currentTrackId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.PlaybackSession.createdAt",
+            "displayName": "CurrentTrackId",
+            "rid": "ri.PlaybackSession.currentTrackId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "deviceHandle": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.PlaybackSession.egressPermitted",
+            "displayName": "DeviceHandle",
+            "rid": "ri.PlaybackSession.deviceHandle",
             "status": {
               "type": "active"
             },
@@ -1526,60 +2767,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "ownerHandle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.PlaybackSession.entityId",
+            "displayName": "OwnerHandle",
+            "rid": "ri.PlaybackSession.ownerHandle",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "positionMs": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.PlaybackSession.executionMode",
+            "displayName": "PositionMs",
+            "rid": "ri.PlaybackSession.positionMs",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "sessionId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.PlaybackSession.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.PlaybackSession.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "outputDevice": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OutputDevice",
-            "rid": "ri.PlaybackSession.outputDevice",
+            "displayName": "SessionId",
+            "rid": "ri.PlaybackSession.sessionId",
             "status": {
               "type": "active"
             },
@@ -1598,6 +2815,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "state": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "State",
+            "rid": "ri.PlaybackSession.state",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1609,13 +2838,179 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationDigest": {
+          }
+        },
+        "rid": "ri.PlaybackSession",
+        "status": "ACTIVE",
+        "titleProperty": "sessionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Playlist": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "entries",
+          "cardinality": "MANY",
+          "displayName": "entries",
+          "linkTypeRid": "ri.Playlist.ongaku-playlist-entries.PlaylistEntry",
+          "objectTypeApiName": "PlaylistEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Playlist",
+        "datasources": [],
+        "description": "A user's playlist. Making it unlisted or public is external transmission (KOTOBA-164).",
+        "displayName": "Playlist",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "playlistId",
+        "properties": {
+          "actorKind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ValidationDigest",
-            "rid": "ri.PlaybackSession.validationDigest",
+            "displayName": "ActorKind",
+            "rid": "ri.Playlist.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentExpiresAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ConsentExpiresAt",
+            "rid": "ri.Playlist.consentExpiresAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentRecordDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentRecordDigest",
+            "rid": "ri.Playlist.consentRecordDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentScope",
+            "rid": "ri.Playlist.consentScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Playlist.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "description": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Description",
+            "rid": "ri.Playlist.description",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "name": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Name",
+            "rid": "ri.Playlist.name",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ownerConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "OwnerConfirmed",
+            "rid": "ri.Playlist.ownerConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ownerHandle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OwnerHandle",
+            "rid": "ri.Playlist.ownerHandle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "playlistId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlaylistId",
+            "rid": "ri.Playlist.playlistId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Playlist.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "visibility": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Visibility",
+            "rid": "ri.Playlist.visibility",
             "status": {
               "type": "active"
             },
@@ -1623,38 +3018,292 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.PlaybackSession",
+        "rid": "ri.Playlist",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "name"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PlaylistEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "playlist",
+          "cardinality": "ONE",
+          "displayName": "playlist",
+          "foreignKeyPropertyApiName": "playlistId",
+          "linkTypeRid": "ri.Playlist.ongaku-playlist-entries.PlaylistEntry",
+          "objectTypeApiName": "Playlist",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "track",
+          "cardinality": "ONE",
+          "displayName": "track",
+          "foreignKeyPropertyApiName": "trackId",
+          "linkTypeRid": "ri.Track.ongaku-track-playlist-entries.PlaylistEntry",
+          "objectTypeApiName": "Track",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PlaylistEntry",
+        "datasources": [],
+        "description": "One track at one position of a playlist (a track may appear more than once).",
+        "displayName": "Playlist Entry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entryId",
+        "properties": {
+          "addedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AddedAt",
+            "rid": "ri.PlaylistEntry.addedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntryId",
+            "rid": "ri.PlaylistEntry.entryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "playlistId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlaylistId",
+            "rid": "ri.PlaylistEntry.playlistId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "position": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Position",
+            "rid": "ri.PlaylistEntry.position",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackId",
+            "rid": "ri.PlaylistEntry.trackId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PlaylistEntry",
+        "status": "ACTIVE",
+        "titleProperty": "entryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "QueueItem": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "session",
+          "cardinality": "ONE",
+          "displayName": "session",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.PlaybackSession.ongaku-session-queue.QueueItem",
+          "objectTypeApiName": "PlaybackSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "track",
+          "cardinality": "ONE",
+          "displayName": "track",
+          "foreignKeyPropertyApiName": "trackId",
+          "linkTypeRid": "ri.Track.ongaku-track-queue-items.QueueItem",
+          "objectTypeApiName": "Track",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "QueueItem",
+        "datasources": [],
+        "description": "One upcoming track in a session's play queue (Up next), in position order.",
+        "displayName": "Queue Item",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "queueItemId",
+        "properties": {
+          "addedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AddedAt",
+            "rid": "ri.QueueItem.addedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "position": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Position",
+            "rid": "ri.QueueItem.position",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "queueItemId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QueueItemId",
+            "rid": "ri.QueueItem.queueItemId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.QueueItem.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "source": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Source",
+            "rid": "ri.QueueItem.source",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackId",
+            "rid": "ri.QueueItem.trackId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.QueueItem",
+        "status": "ACTIVE",
+        "titleProperty": "queueItemId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Track": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
+        {
+          "apiName": "artist",
+          "cardinality": "ONE",
+          "displayName": "artist",
+          "foreignKeyPropertyApiName": "artistId",
+          "linkTypeRid": "ri.Artist.ongaku-artist-tracks.Track",
+          "objectTypeApiName": "Artist",
+          "status": "ACTIVE"
+        },
         {
           "apiName": "album",
           "cardinality": "ONE",
           "displayName": "album",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Album.album-contains-tracks.Track",
+          "foreignKeyPropertyApiName": "albumId",
+          "linkTypeRid": "ri.Album.ongaku-album-tracks.Track",
           "objectTypeApiName": "Album",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sessions",
+          "apiName": "playlistEntries",
           "cardinality": "MANY",
-          "displayName": "sessions",
-          "linkTypeRid": "ri.Track.track-played-in-session.PlaybackSession",
+          "displayName": "playlistEntries",
+          "linkTypeRid": "ri.Track.ongaku-track-playlist-entries.PlaylistEntry",
+          "objectTypeApiName": "PlaylistEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "queueItems",
+          "cardinality": "MANY",
+          "displayName": "queueItems",
+          "linkTypeRid": "ri.Track.ongaku-track-queue-items.QueueItem",
+          "objectTypeApiName": "QueueItem",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sessionsPlaying",
+          "cardinality": "MANY",
+          "displayName": "sessionsPlaying",
+          "linkTypeRid": "ri.Track.ongaku-session-current-track.PlaybackSession",
           "objectTypeApiName": "PlaybackSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "plays",
+          "cardinality": "MANY",
+          "displayName": "plays",
+          "linkTypeRid": "ri.Track.ongaku-track-history.PlayHistoryEntry",
+          "objectTypeApiName": "PlayHistoryEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "likes",
+          "cardinality": "MANY",
+          "displayName": "likes",
+          "linkTypeRid": "ri.Track.ongaku-track-likes.Like",
+          "objectTypeApiName": "Like",
           "status": "ACTIVE"
         }
       ],
@@ -1662,7 +3311,7 @@
         "aliases": [],
         "apiName": "Track",
         "datasources": [],
-        "description": "A single track within an album, ordered by sequence-key = (* 1000 disc) + track.",
+        "description": "A track on an album, ordered by sequenceKey = 1000 * disc + track. A playback-denied track stays visible but cannot play.",
         "displayName": "Track",
         "icon": {
           "color": "#2D72D2",
@@ -1670,8 +3319,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "trackId",
         "properties": {
+          "albumId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AlbumId",
+            "rid": "ri.Track.albumId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artistId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtistId",
+            "rid": "ri.Track.artistId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1696,72 +3369,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationSeconds": {
+          "durationMs": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "DurationSeconds",
-            "rid": "ri.Track.durationSeconds",
+            "displayName": "DurationMs",
+            "rid": "ri.Track.durationMs",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.Track.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
+          "playbackState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.Track.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.Track.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.Track.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "playbackDenied": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "PlaybackDenied",
-            "rid": "ri.Track.playbackDenied",
+            "displayName": "PlaybackState",
+            "rid": "ri.Track.playbackState",
             "status": {
               "type": "active"
             },
@@ -1792,6 +3417,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "trackId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackId",
+            "rid": "ri.Track.trackId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "trackNumber": {
             "dataType": {
               "type": "integer"
@@ -1815,75 +3452,22 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.Track.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Track",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "title"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppOngaku",
-    "description": "Ontology for a track library on mokuroku, modelling albums, artists, tracks, playback sessions, and the two-capability split between library reading and audio output.",
-    "displayName": "Music Library Ontology",
+    "description": "User ontology for Ongaku (tracks, albums, artists, playlists, playback, queue, history, likes and library grants), measured against YouTube Music.",
+    "displayName": "Ongaku Music Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-ongaku-v1"
   },
   "queryTypes": {},
-  "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
-      "dataType": {
-        "type": "boolean"
-      },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
-      "typeClasses": []
-    },
-    "executionMode": {
-      "apiName": "executionMode",
-      "dataType": {
-        "type": "string"
-      },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
-      "typeClasses": []
-    },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
-      "dataType": {
-        "type": "string"
-      },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
-      "typeClasses": []
-    },
-    "validationDigest": {
-      "apiName": "validationDigest",
-      "dataType": {
-        "type": "string"
-      },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
-      "typeClasses": []
-    }
-  },
+  "sharedPropertyTypes": {},
   "valueTypes": {}
 }

@@ -1,5 +1,10 @@
 export { Album } from './objects/Album.js';
 export { Artist } from './objects/Artist.js';
 export { LibraryGrant } from './objects/LibraryGrant.js';
+export { Like } from './objects/Like.js';
 export { PlaybackSession } from './objects/PlaybackSession.js';
+export { PlayHistoryEntry } from './objects/PlayHistoryEntry.js';
+export { Playlist } from './objects/Playlist.js';
+export { PlaylistEntry } from './objects/PlaylistEntry.js';
+export { QueueItem } from './objects/QueueItem.js';
 export { Track } from './objects/Track.js';

@@ -2,89 +2,43 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { ACTION_BINDINGS, ONTOLOGY_RID, type ActionApiName } from "./constants.mts";
-import { computeValidationDigest, createDomainOsdkRuntime, getSchemaSummary } from "./runtime.mts";
+import { ONTOLOGY_RID } from "./constants.mts";
+import { getSchemaSummary, readIr } from "./runtime.mts";
+import * as sdk from "./sdk/dist/index.js";
 
 const osdkDir = import.meta.dirname;
+const USER_TYPES = ["Album", "Artist", "LibraryGrant", "Like", "PlayHistoryEntry", "PlaybackSession", "Playlist", "PlaylistEntry", "QueueItem", "Track"];
+const REPO_TYPES = ["McpComponent", "MigrationPlan", "MigrationEvent", "PublicationRecord", "WasmArtifact", "TestSuite", "ModelProvenance", "DependencyFloor", "CatalogEntry"];
 
-describe("network-awai/app-ongaku Palantir OSDK & Kotoba OaC", () => {
-  it("matches compiled ontology IR, generated SDK manifest, and Kotoba OaC companion", () => {
-    const manifest = JSON.parse(readFileSync(join(osdkDir, "sdk-manifest.json"), "utf8")) as {
-      ontologyRid: string;
-      ontologySha256: string;
-      sdkTreeSha256: string;
-      fileCount: number;
-    };
-    const summary = getSchemaSummary();
-
+describe("network-awai/app-ongaku ontology", () => {
+  it("generated SDK manifest matches the compiled user ontology", () => {
+    const manifest = JSON.parse(readFileSync(join(osdkDir, "sdk-manifest.json"), "utf8"));
     assert.equal(manifest.ontologyRid, ONTOLOGY_RID);
     assert.match(manifest.ontologySha256, /^[0-9a-f]{64}$/);
-    assert.match(manifest.sdkTreeSha256, /^[0-9a-f]{64}$/);
-    assert.ok(manifest.fileCount >= 6);
-    assert.ok(summary.objectTypes.length >= 3);
-    assert.ok(summary.actionTypes.length >= 3);
-    assert.ok(summary.linkTypes.length >= 2);
-    assert.equal(summary.kotobaOacPresent, true);
-
-    const oacTxt = readFileSync(join(osdkDir, "ontology.oac.kotoba"), "utf8");
-    assert.match(oacTxt, /\(:schema-version "kotoba\/oac\/v1"\)/);
+    assert.ok(sdk.$Objects.Track && sdk.$Objects.QueueItem && sdk.$Actions.startPlaybackSession);
   });
 
-  it("enforces VALIDATE_ONLY -> VALIDATE_AND_EXECUTE and Green-Cross fail-closed", () => {
-    const runtime = createDomainOsdkRuntime();
-    const firstAction = Object.keys(ACTION_BINDINGS)[0] as ActionApiName;
-    const binding = ACTION_BINDINGS[firstAction];
+  it("user ontology holds only user data, with create / delete for every type", () => {
+    const summary = getSchemaSummary();
+    assert.deepEqual([...summary.objectTypes].sort(), USER_TYPES);
+    for (const t of REPO_TYPES) assert.ok(!summary.objectTypes.includes(t), t);
+    const ir = readIr("ontology.json");
+    const kinds = new Map<string, Set<string>>();
+    for (const { actionType } of Object.values<any>(ir.ontology.actionTypes)) {
+      const rule = actionType.actionTypeLogic.logic.rules[0];
+      const t = rule.addObjectRule?.objectTypeId ?? Object.values<any>(actionType.metadata.parameters).find((p) => p.type.type === "objectReference")?.type.objectReference.objectTypeId;
+      if (!kinds.has(t)) kinds.set(t, new Set());
+      kinds.get(t)!.add(rule.type);
+    }
+    for (const t of USER_TYPES) {
+      assert.ok(kinds.get(t)?.has("addObjectRule"), `${t} create`);
+      assert.ok(kinds.get(t)?.has("deleteObjectRule"), `${t} delete`);
+    }
+  });
 
-    // Reject missing primary key fail-closed
-    const badPk = runtime.executeAction(firstAction, "VALIDATE_ONLY", { egressPermitted: false });
-    assert.equal(badPk.ok, false);
-
-    // Reject egressPermitted=true fail-closed (ADR-2608130100)
-    const badEgress = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
-      [binding.primaryKey]: "id-1",
-      egressPermitted: true,
-    });
-    assert.equal(badEgress.ok, false);
-
-    // Reject secret leak (ADR-0093)
-    const badSecretKey = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
-      [binding.primaryKey]: "id-secret-key",
-      egressPermitted: false,
-      token: "synthetic-redacted-key",
-    });
-    assert.equal(badSecretKey.ok, false);
-
-    const badSecretVal = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
-      [binding.primaryKey]: "id-secret-val",
-      egressPermitted: false,
-      note: ["ghp", "syntheticTest00000000000000000"].join("_"),
-    });
-    assert.equal(badSecretVal.ok, false);
-
-    // Pass VALIDATE_ONLY then VALIDATE_AND_EXECUTE
-    const payload: Record<string, unknown> = {
-      [binding.primaryKey]: "id-valid-001",
-      egressPermitted: false,
-      executionMode: "VALIDATE_ONLY",
-      governanceStatus: "admitted",
-      createdAt: "2026-12-15T00:00:00.000Z",
-    };
-    const digest = computeValidationDigest(payload);
-    payload.validationDigest = digest;
-
-    const dry = runtime.executeAction(firstAction, "VALIDATE_ONLY", payload);
-    assert.equal(dry.ok, true);
-    assert.equal(runtime.listObjects(binding.objectType).length, 0);
-
-    const exec = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", {
-      ...payload,
-      executionMode: "VALIDATE_AND_EXECUTE",
-    });
-    assert.equal(exec.ok, true);
-    assert.equal(runtime.listObjects(binding.objectType).length, 1);
-
-    // Reject duplicate execution idempotency violation
-    const dup = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", payload);
-    assert.equal(dup.ok, false);
+  it("Kotoba OaC companion lists the same classes", () => {
+    const user = readFileSync(join(osdkDir, "ontology.oac.kotoba"), "utf8");
+    assert.match(user, /\(:schema-version "kotoba\/oac\/v1"\)/);
+    assert.deepEqual([...user.matchAll(/\(class :[\w-]+\/(\w+)/g)].map((m) => m[1]).sort(), USER_TYPES);
   });
 });
