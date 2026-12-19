@@ -9,6 +9,7 @@ export default defineConfig({
     dedupe: ["@osdk/client", "@osdk/api"],
     alias: {
       "@ongaku/osdk": resolve(import.meta.dirname, "../osdk/sdk/index.ts"),
+      "@osdk/react-components/primitives": resolve(import.meta.dirname, "test/unit/osdk-primitives-mock.ts"),
     },
   },
   test: {
@@ -16,6 +17,7 @@ export default defineConfig({
     globals: true,
     include: ["test/unit/**/*.test.{ts,tsx}"],
     setupFiles: ["test/unit/setup.ts"],
+    css: true,
     testTimeout: 60000,
   },
 });

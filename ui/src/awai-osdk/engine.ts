@@ -190,6 +190,7 @@ export class LocalOntologyEngine {
   execute(apiName: string, params: Params, now: Date = this.now()): RuntimeResult {
     const guard = guardParams(params);
     if (guard) return { ok: false, code: guard };
+    if (params.executionMode !== "VALIDATE_AND_EXECUTE") return { ok: false, code: "EXECUTION_MODE_REQUIRED" };
     const result = this.store.execute(apiName, params, now);
     if (result.ok) {
       const entry: JournalEntry = { a: apiName, p: { ...params }, t: now.toISOString() };
@@ -480,6 +481,8 @@ export class LocalOntologyEngine {
   };
 
   createClient(): Client {
+    // This local transport has no upstream and never leaves the device. The real RID
+    // scopes the generated client while the custom fetch answers every request in-process.
     return createClient(LOCAL_ORIGIN, this.config.ontologyRid, async () => "awai-on-device", {}, this.fetch);
   }
 }
