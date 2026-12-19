@@ -42,9 +42,9 @@ const year = (y: unknown) => {
   if (y !== undefined && ((y as number) < 1800 || (y as number) > 2100)) fail("RELEASE_YEAR_OUT_OF_RANGE");
 };
 
-// The current generated SDK exposes six governance-shaped Action contracts.
-// Keep the legacy CLJK model/source as the domain reference; these rules enforce
-// the declared create contracts without inventing undeclared objects or actions.
+// The current generated SDK exposes six governance-shaped Action contracts;
+// these rules enforce the declared create contracts without inventing
+// undeclared objects or actions.
 export const RULES: Record<string, DomainRule> = {
   "register-artist": (p, v) => {
     if (!String(p.name ?? "").trim()) fail("ARTIST_NAME_REQUIRED");

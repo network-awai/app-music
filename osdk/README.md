@@ -7,7 +7,7 @@
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)
 - **Canonical Parent Target**: `oac.SekaiShushuDomain`
 - **Cross-Ontology Links (2)**: `ongakuMusicLibraryToRepositoryAnchor` -> `gov.RepositoryAnchor`, `ongakuMusicLibraryToCanonicalParent` -> `oac.SekaiShushuDomain`
-- **Indexed Markdown Artifacts**: 3 (`osdk/docs-manifest.oac.kotoba`)
+- **Indexed Markdown Artifacts**: 2 (`osdk/docs-manifest.oac.kotoba`)
 
 ## Local ObjectTypes (6)
 - `Artist` (PK: `artistId`) — A performing or recording artist; compilations file under the album artist.

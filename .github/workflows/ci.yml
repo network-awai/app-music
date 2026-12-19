@@ -1,16 +1,33 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: pnpm/action-setup@v4
         with:
-          distribution: temurin
-          java-version: '21'
-      - uses: DeLaGuardo/setup-clojure@13.4
+          version: 10.17.1
+      - uses: actions/setup-node@v4
         with:
-          cli: latest
-      - run: clojure -M:test
-      - run: clojure -M:lint
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            ui/pnpm-lock.yaml
+            osdk/pnpm-lock.yaml
+      - name: Install UI dependencies
+        run: pnpm --dir ui install --frozen-lockfile
+      - name: Typecheck UI
+        run: pnpm --dir ui run typecheck
+      - name: Unit tests
+        run: pnpm --dir ui test
+      - name: Production build
+        run: pnpm --dir ui run build
+      - name: Install OSDK dependencies
+        run: pnpm --dir osdk install --frozen-lockfile
+      - name: OSDK check
+        run: pnpm --dir osdk run check
