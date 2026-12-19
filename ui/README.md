@@ -12,7 +12,7 @@ The screens of the main flows, on the app's own Ontology SDK (codex:standard13-o
 ## How it is built
 
 - The screens read and write only through the generated OSDK client in `../osdk/sdk` (alias `@ongaku/osdk`), with `OsdkProvider`, `OsdkThemeProvider`, `@osdk/react` hooks, `@osdk/react-components` primitives, and the vendored `@awai/ui/react` adapter. There is no hand-written fetch and no second data model.
-- `src/OngakuScreen.tsx` is the playlist list plus detail screen, with six distinct forced states and Light/Dark Storybook stories. The original `src/app_ongaku/{page,model,source}.cljk` remain as the domain/reference sources; removing or regenerating those CLJK sources is a separate follow-up.
+- `src/OngakuScreen.tsx` is the playlist list plus detail screen, with six distinct forced states and Light/Dark Storybook stories. The current OSDK/React implementation is the sole screen source.
 - The React adapter is vendored under `vendor/awai-ui/react/`, and the app applies `bind_native` plus `packages/awai-system-bars` in the Android host.
 - The data lives in an on-device ontology runtime (`src/runtime.ts` → `src/awai-osdk/engine.ts`): the app's own `ontology.json`, domain rules and Functions behind a Foundry v2 REST shim at a fixed `*.invalid` origin, with the action journal kept in local storage. Any other origin is refused, and the Android app has no INTERNET permission.
 - Sharing or sending goes through the app's KOTOBA-164 consent rule (`../osdk/consent.mts`): the screen shows the consent step, and only the consent digest and expiry are stored. The app itself sends nothing.
